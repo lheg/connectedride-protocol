@@ -8,7 +8,7 @@ The phone is the model, the cluster is the view.
 
 | Direction | Operation | Meaning |
 |---|---|---|
-| cluster to phone (`RemoteHMI_App`) | `getHMIDescription()` | Opaque byte blob describing the HMI (format not decoded) |
+| cluster to phone (`RemoteHMI_App`) | `getHMIDescription()` | The HMI description: a UTF-8 **XML document** (see below) |
 | | `getMenuItems(menuId, Range)` | A page of items of one menu |
 | | `findMenuItem(menuId, itemId)` | Look up an item; returns an optional int (tag 1), absent if not found |
 | | `activateMenuItem(menuId, index, out dict)` | Activate an item; returns an optional class instance (tag 1) and, as an optional out parameter (tag 2), a dictionary from int to class instance |
@@ -40,8 +40,28 @@ Back channel `NavigationView_App`: `playNextManeuverAnnouncement`, `replyManeuve
 
 `ManeuverType` values start at 1001 (`Undefined`) and are not contiguous with `GuidingStep`; see the reference for the full list. Enumerations are encoded by their wire value, not their position.
 
+## The HMI description document **[app]**
+
+`getHMIDescription` returns UTF-8 XML written by the app with an `XmlSerializer`. The part of its structure that was read from the builder code:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="true"?>
+<app>
+  <RHMIApp name="..." category="..."
+           xmlns="http://www.bmw-motorrad.com/ConnectedRide"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <menus refMainMenuId="...">
+      <menu id="..."> ... </menu>
+      ...
+    </menus>
+  </RHMIApp>
+</app>
+```
+
+`name` and `category` are the app's name and category (the navigation app is registered under the category `navigation`). `refMainMenuId` names the menu shown first; each `menu` is keyed by an id and the app logs an error if a menu is added after the app has started. Other element and attribute names that occur in the same builder are `items`, `menuItems`, `menuId`, `menuItemId`, `listRange`, `onAppStopped` and a locale block with `language`, `dateTimeFormats` and `units`; their nesting was not reconstructed. The menu contents themselves are fetched separately with `getMenuItems`.
+
 ## What is not known
 
-- The contents of the `getHMIDescription` blob. The pi-carplay-motorrad project replays recorded replies because the cluster rejects synthetic menus; the app's code was not yet traced to the point where the structure is explained.
+- The complete schema of the description document: the full nesting of `menu`, `items` and the locale block, the menu id encoding, and why the pi-carplay-motorrad project finds that the cluster rejects synthetic menus (the document may be validated against a schema the cluster holds).
 - The concrete class of the instances returned by `activateMenuItem` (the Slice file declares them as `Object`; they are most likely `MenuItem` subclasses).
 - Which `ClusterType` values correspond to which physical clusters, and which of them accept an HMI session.
