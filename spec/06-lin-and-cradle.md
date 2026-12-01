@@ -115,7 +115,25 @@ Layouts read in full:
 | 0 | `vin7` | `b0..b6` as characters | text; absent if `b0` is `0xFF` or `0` | |
 | 0 | `absType` | `b7` | integer | `0xFF` |
 
-The other frames use the same primitives; their byte and bit positions were not transcribed.
+| 9 | consumption: for range calculation, average 1, average 2, current | `b0`, `b1`, `b2`, `b3` | `raw * 0.1` L/100 km | `0xFF` |
+| 6 | engine temperature | `b3` | `raw * 0.75 - 25` degC | `0xFF` |
+| 6 | engine speed | 12 bits: `b0 \| ((b1 & 0xF) << 8)` | `raw * 5` rpm | `0xFFF` |
+| 6 | gear | `(b1 >> 4) & 0xF` | index mapped onto `Gear` (values 0 to 8, `0xB` and `0xD` are used) | other |
+| 6 | throttle grip angle | `b2` | `raw * 0.5 - 18` percent | `0xFF` |
+| 6 | ASC status | `(b4 >> 4) & 7` | `AscStatus` index | |
+| 6 | oil level | `b4 & 3` | `OilLevel` | |
+| 1 | range | 12 bits: `(b3 >> 4) \| (b4 << 4)` | `raw * 1000` m | `0xFFF` |
+| 1 | rear wheel speed | 12 bits: `b2 \| ((b3 & 0xF) << 8)` | `raw * 0.125 / 3.6` m/s | `0xFFF` |
+| 1 | display brightness | `b5 & 0xF`, valid 0 to 10 | `raw / 10` | outside 0 to 10 |
+| 1 | ignition | `(b1 >> 6) & 3` | the two `IgnitionStatus` values | other |
+| 1 | handlebar type | `(b0 >> 4) & 3` | `HandlebarType` | other |
+| 10 | total mileage | 24 bits: `b0 \| (b1 << 8) \| (b2 << 16)` | `raw * 1000` m | `0xFFFFFF` |
+| 10, 12 | automatic trip (10, `b3..b5`); trip 1 (12, `b0..b2`); trip 2 (12, `b3..b5`) | 24 bits little endian | metres; the code multiplies by 100 on one side of a 99,999 threshold, which was not interpreted | `0xFFFFFF` |
+| 11 | service range | `b3` | `raw * 100000` m | `0xFF` |
+| 11 | service date | year: 12 bits `b0 \| ((b1 & 0xF) << 8)` (at least 2000); month: `b1 >> 4` (1 to 12); day: `b2` (1 to 31) | calendar date | any field out of range |
+| 11 | Bluetooth pairing PIN | 20 bits: `b4 \| (b5 << 8) \| ((b6 & 0xF) << 16)` | 6-digit decimal text when 1 to 999,999; the value 1,000,000 selects the cluster type instead | |
+
+Layouts still not transcribed: frame 28 (opaque), the handlebar-type variants of frame 4, and the exact value-to-enumerator mappings for gear, ABS/ASC status and oil level.
 
 ### Handlebar keys (UART id 4, CAN id 20)
 

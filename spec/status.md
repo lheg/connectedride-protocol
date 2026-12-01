@@ -31,7 +31,7 @@ Nothing in this repository has been verified against a cluster by its authors. "
 6. **`PhoneMySpinState`, `PhoneType`, `BundleId`** are defined but never sent or handled by app v5.9 (the enum is their only reference). Whether any cluster uses them is unknown.
 7. **Which clusters negotiate which mySPIN generation and compression** (in particular whether any uses the 2.0 H264 streaming path), the packet header layout, the payload layouts, and the USB accessory identity strings.
 8. **Interaction with the Connected Ride Navigator.** The app contains the navigator's LIN and focus code (`PRIORITY_CRN_*`, serial `/dev/ttyHS2`), so its link to the bike is understood at the enumeration level ([06](06-lin-and-cradle.md)). Whether the navigator itself offers any of the cluster interfaces is not known.
-9. **LIN frames.** Frame ids, written fields and scale constants are extracted for all decoders; byte and bit layouts are transcribed for frames 0, 5, 7, 8 and the key and focus frames. Still open: the layouts of frames 1, 6, 9, 10, 11, 12 and 28, the handlebar variants, the serial `LinHandshake`, the meaning of the third SDP UUID, the BLE characteristic roles and payload formats.
+9. **LIN frames.** Frame ids, written fields and scale constants are extracted for all decoders; byte and bit layouts are transcribed for every bike-data frame (0, 1, 5 to 12) and the key and focus frames. Still open: frame 28 (opaque), the handlebar-type variants of the key frame, the enumerator mappings for gear and the status fields, the meaning of the handshake payload bytes, the meaning of the third SDP UUID, the BLE characteristic roles and payload formats.
 
 ## How to help
 
