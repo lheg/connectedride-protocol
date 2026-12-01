@@ -19,7 +19,7 @@ Type id: `::ConnectedRide::Debug_App`
 
 | Operation | Idempotent |
 |---|---|
-| `bool simulatePosition(optional(1) /*unknown*/ Object p0, float p1, float p2)` | no |
+| `bool simulatePosition(optional(1) GpsPosition p0, float p1, float p2)` | no |
 | `bool startGuiding(GpsPosition p0, GpsPosition p1, Debug_RouteOptimization p2)` | no |
 
 ### `Debug_Vehicle`
@@ -104,8 +104,8 @@ Type id: `::ConnectedRide::RemoteHMI_App`
 
 | Operation | Idempotent |
 |---|---|
-| `optional(?) /*unknown*/ Object activateMenuItem(ByteSeq p0, int p1, optional(?) /*unknown*/ Object p2)` | no |
-| `optional(?) int findMenuItem(ByteSeq p0, ByteSeq p1)` | yes |
+| `optional(1) Object activateMenuItem(ByteSeq p0, int p1, out optional(2) IntObjectDict p2)` | no |
+| `optional(1) int findMenuItem(ByteSeq p0, ByteSeq p1)` | yes |
 | `ByteSeq getHMIDescription()` | yes |
 | `MenuItemSeq getMenuItems(ByteSeq p0, Range p1)` | yes |
 | `void setLocale(Locale p0)` | yes |
@@ -143,7 +143,7 @@ Type id: `::ConnectedRide::SessionFactory_Vehicle`
 | Operation | Idempotent |
 |---|---|
 | `MotorbikeDataService_Vehicle* createDataSession(MotorbikeDataService_App* p0, ByteSeq p1)` | no |
-| `RemoteHMI_Vehicle* createHMISession(Ice::Identity p0, string p1, ByteSeq p2, optional(?) Locale p3)` | no |
+| `RemoteHMI_Vehicle* createHMISession(Ice::Identity p0, string p1, ByteSeq p2, out Locale p3)` | no |
 | `MySpinICE_Vehicle* createMySpinICESession(MySpinICE_App* p0, ByteSeq p1)` | no |
 | `LogisticBikeData getLogisticBikeData()` | yes |
 | `SessionFactoryProperties getProperties()` | yes |

@@ -37,7 +37,7 @@ def test_envelope_members_match_model_order():
     assert names == ["msgId", "sessionId", "val0", "val1", "val2", "val3", "val4", "str0", "str1", "str2", "str3", "str4"]
 
 
-BUILTIN = {"bool", "byte", "short", "int", "long", "float", "double", "string", "void"}
+BUILTIN = {"bool", "byte", "short", "int", "long", "float", "double", "string", "void", "Object", "Identity"}
 
 
 def test_slice_braces_balance_and_names_declared_before_use():
@@ -45,14 +45,14 @@ def test_slice_braces_balance_and_names_declared_before_use():
     body = re.sub(r"//[^\n]*", "", text)
     assert body.count("{") == body.count("}")
     declared = set(BUILTIN) | {"Ice::Identity"}
-    decl = re.compile(r"^\s*(?:enum|struct|exception|class|interface|sequence<[^>]+>)\s+(\w+)", re.M)
+    decl = re.compile(r"^\s*(?:enum|struct|exception|class|interface|sequence<[^>]+>|dictionary<[^>]+>)\s+(\w+)", re.M)
     use = re.compile(r"\b([A-Za-z_]\w*)\*?\s+\w+\s*[;,)]")
     for line in body.splitlines():
         stripped = line.strip()
         m_decl = decl.match(line)
         if m_decl:
             declared.add(m_decl.group(1))
-            if stripped.startswith("enum") or stripped.startswith("sequence"):
+            if stripped.startswith(("enum", "sequence", "dictionary")):
                 continue
             ext = re.search(r"extends\s+([\w, ]+)\{", stripped + "{")
             if ext:
@@ -85,3 +85,8 @@ def test_documented_type_counts_match_the_model():
 def test_sixty_data_leaves():
     tree = {"MotorbikeDataSystem", "MotorbikeDataEnergy", "MotorbikeDataRiding", "MotorbikeDataSensors"}
     assert sum(len(MODEL[n]["members"]) for n in tree) == 60
+
+
+def test_no_unresolved_operations_remain():
+    text = (ROOT / "slice" / "ConnectedRide.ice").read_text()
+    assert "UNRESOLVED" not in text and "(?)" not in text and "unmapped" not in text

@@ -3849,7 +3849,7 @@
         "params": [
           {
             "desc": "LIce/I0;",
-            "type": "optional(1) /*unknown*/ Object"
+            "type": "optional(1) GpsPosition"
           },
           {
             "desc": "F",
@@ -3863,7 +3863,8 @@
         "returns_desc": "Z",
         "returns": "bool",
         "throws": [],
-        "idempotent": false
+        "idempotent": false,
+        "resolved_from": "skeleton"
       },
       {
         "name": "startGuiding",
@@ -4306,13 +4307,14 @@
           },
           {
             "desc": "LIce/I0;",
-            "type": "optional(?) /*unknown*/ Object"
+            "type": "out optional(2) IntObjectDict"
           }
         ],
         "returns_desc": "LIce/I0;",
-        "returns": "optional(?) /*unknown*/ Object",
+        "returns": "optional(1) Object",
         "throws": [],
-        "idempotent": false
+        "idempotent": false,
+        "resolved_from": "skeleton"
       },
       {
         "name": "findMenuItem",
@@ -4327,9 +4329,10 @@
           }
         ],
         "returns_desc": "LIce/i0;",
-        "returns": "optional(?) int",
+        "returns": "optional(1) int",
         "throws": [],
-        "idempotent": true
+        "idempotent": true,
+        "resolved_from": "skeleton"
       },
       {
         "name": "getHMIDescription",
@@ -4503,13 +4506,14 @@
           },
           {
             "desc": "LConnectedRide/J0;",
-            "type": "optional(?) Locale"
+            "type": "out Locale"
           }
         ],
         "returns_desc": "LConnectedRide/O2;",
         "returns": "RemoteHMI_Vehicle*",
         "throws": [],
-        "idempotent": false
+        "idempotent": false,
+        "resolved_from": "skeleton"
       },
       {
         "name": "createMySpinICESession",
