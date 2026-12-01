@@ -32,16 +32,34 @@ Ice's Java mapping generates regular code. For every type the extractor reads on
 - **Interfaces**: operations from the proxy helper's public methods, parameter and return types from their descriptors, thrown exceptions from `Throws` annotations, idempotency from the operation mode used when the call is made, base interfaces from the type-id list.
 - **Obfuscated names**: some proxy interfaces and optional wrappers are renamed by the app's shrinker (for example `v2`, `J0`). They are resolved through the proxy helpers that implement them.
 
+## Skeleton-assisted resolution
+
+The proxy classes show only opaque wrapper types for out parameters and optional arguments. For four operations the generated **server-side skeleton** in the same app (`_<Interface>Disp._iceD_<operation>`), which unmarshals the request and marshals the reply, was read instead:
+
+| Operation | What the skeleton does |
+|---|---|
+| `SessionFactory_Vehicle.createHMISession` | reads an identity, a string and a byte sequence; returns a proxy and writes a `Locale` back (out parameter) |
+| `RemoteHMI_App.findMenuItem` | returns an optional int, tag 1 |
+| `RemoteHMI_App.activateMenuItem` | returns an optional class instance (tag 1) and an optional dictionary from int to class instance (tag 2) |
+| `Debug_App.simulatePosition` | reads two floats and an optional `GpsPosition`, tag 1 |
+
+These are encoded as an explicit table in [`tools/extract_slice.py`](tools/extract_slice.py) (`SKELETON_RESOLVED`) rather than inferred by the parser. The dictionary typedef `IntObjectDict` is named by this repository; the app's own name for it is obfuscated.
+
+## LIN and cradle data
+
+[`tools/extract_lin.py`](tools/extract_lin.py) reads the Kotlin enumerations, the UUID constants and the `kotlinx.serialization` descriptor of the bike-data class from the `com.bmw.connride.lin`, cradle and Bluetooth discovery packages into [`data/lin.json`](data/lin.json). Frame layouts, the serial handshake and BLE payloads were not decoded.
+
 ## Known limits
 
 - Parameter names do not survive compilation; they appear as `p0`, `p1`, ...
-- Four operations carry optional arguments whose tag could not be recovered; they appear as `UNRESOLVED` comments in the Slice file and in [spec/status.md](spec/status.md).
+- The class of the instances returned by `activateMenuItem` is declared as `Object`; the skeleton does not name it.
 - No Slice compiler was available while generating the file. [`tests/test_data_consistency.py`](tests/test_data_consistency.py) checks that every type is declared before it is used and that braces balance; it does not replace compiling the file with `slice2*`.
 - Operations that Ice's Java mapping prefixes with an underscore because they clash with `java.lang.Object` (for example `notify`) are emitted with their Slice name.
 - Static analysis shows what the app can do, not what a given cluster accepts.
 
 ## Cross-checks performed
 
+- The service UUID `c707050e-efae-1449-3913-c191e5bb32dc` found in the app matches the one reported by third-party projects.
 - The first eleven optional tags of `MotorbikeDataRiding` were compared with the open-connected-tft definition and agree.
 - The Wi-Fi Direct credential flow (device name and PIN returned by `getMySpinICEveh(WlanCredentialsP2P)`) agrees with the description in pi-carplay-motorrad.
 - The unit tests round-trip every message id and check enumerations in the code against the extracted model.

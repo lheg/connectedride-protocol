@@ -29,9 +29,9 @@ The screens on newer BMW Motorrad bikes talk to the **BMW Motorrad Connected** a
 |---|---|
 | **[`slice/ConnectedRide.ice`](slice/ConnectedRide.ice)** | The `ConnectedRide` Slice module: 13 interfaces, 49 enumerations, 70 classes, 13 structs, 15 exceptions |
 | **[`spec/`](spec/00-overview.md)** | Readable specification: layers, transport, session and Wi-Fi handshake, mySPIN, navigation and menu model, vehicle data, open questions |
-| **[`data/`](data)** | Machine-readable model (`model.json`) and the control message table (`messages.json`) |
+| **[`data/`](data)** | Machine-readable model (`model.json`), the control message table (`messages.json`) and the LIN / cradle tables (`lin.json`) |
 | **[`src/connectedride/`](src/connectedride)** | Dependency-free Python: Ice wire codec, frame parser, the `MySpinICEmsg` envelope and message builders |
-| **[`tools/`](tools)** | The extractor that regenerates the Slice file and data from your own copy of the app, and the reference generator |
+| **[`tools/`](tools)** | Extractors that regenerate the Slice file and data from your own copy of the app, and the reference generator |
 | **[`tests/`](tests)** | Codec round-trips, consistency between code and data, extractor tests on synthetic input |
 
 ## The protocol in one picture
@@ -50,7 +50,7 @@ sequenceDiagram
     Note over P,C: join Wi-Fi, then mySPIN over TCP or USB
 ```
 
-Three sessions hang off the cluster's `SessionFactory`: **MySpinICE** (Wi-Fi bootstrap for projection), **RemoteHMI / NavigationView** (menus and turn-by-turn drawn by the cluster itself, no Wi-Fi needed) and **MotorbikeData** (subscribe to speed, gear, tyre pressure and about sixty other values). Details in [spec/00-overview.md](spec/00-overview.md).
+The cluster's session factory is addressed as `ConnectedRide/SessionFactory`, over Ice's standard Bluetooth transport (IceBT) on service UUID `c707050e-efae-1449-3913-c191e5bb32dc`. Three sessions hang off it: **MySpinICE** (Wi-Fi bootstrap for projection), **RemoteHMI / NavigationView** (menus and turn-by-turn drawn by the cluster itself, no Wi-Fi needed) and **MotorbikeData** (subscribe to speed, gear, tyre pressure and about sixty other values). Details in [spec/00-overview.md](spec/00-overview.md). A separate layer, covered in [spec/06-lin-and-cradle.md](spec/06-lin-and-cradle.md), describes how the Navigator and the phone cradle read the bike's LIN bus and the handlebar controller.
 
 ## Quick start
 
@@ -82,6 +82,7 @@ The repository contains no BMW or Bosch files. To reproduce or update the Slice 
 ```bash
 apktool d com.bmw.ConnectedRide.apk -o app-smali
 python tools/extract_slice.py app-smali      # writes slice/ConnectedRide.ice and data/model.json
+python tools/extract_lin.py app-smali        # writes data/lin.json
 python tools/gen_reference.py                # writes spec/reference.md
 ```
 
@@ -94,19 +95,21 @@ See [PROVENANCE.md](PROVENANCE.md) for the method and its limits.
 | Interfaces, types, enumerator values, optional tags | Reconstructed from the app's generated stubs (v5.9) |
 | `MySpinICEmsg` layout, message ids, field use for hello, credentials, state, focus | Read in the app's code paths |
 | Ice framing | Public Ice specification, unit-tested |
-| Bluetooth service UUID, mySPIN packet table | Independent public projects ([see below](#related-work)); not yet compared with the app |
+| Ice transport, endpoint format, session factory identity, cluster-recognition UUIDs | Read in the app |
+| LIN link, mount types, baud rates, bike-data schema, handlebar focus | Structure read in the app; frame layouts not decoded |
+| Class of device, mySPIN packet table | Independent public projects ([see below](#related-work)); not yet compared with the app |
 | Behaviour on real clusters | **Not yet verified here**; help wanted |
 
-Which clusters implement which interfaces, the Ice object identities, and a handful of optional tags are open questions, listed in [spec/status.md](spec/status.md).
+Which clusters implement which interfaces, the LIN frame layouts and the mySPIN wire layer are open questions, listed in [spec/status.md](spec/status.md).
 
 ## Repository layout
 
 ```text
 slice/           ConnectedRide.ice                generated Slice module
-spec/            00-overview ... 05-vehicle-data  hand-written specification, reference.md generated
-data/            model.json, messages.json
+spec/            00-overview ... 06-lin-and-cradle hand-written specification, reference.md generated
+data/            model.json, messages.json, lin.json
 src/connectedride/                                ice.py, myspin_ice.py
-tools/           extract_slice.py, gen_reference.py
+tools/           extract_slice.py, extract_lin.py, gen_reference.py
 tests/           pytest suite
 examples/        runnable examples
 ```
