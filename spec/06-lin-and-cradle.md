@@ -45,7 +45,7 @@ The service starts its serial connection when the device is charging or plugged 
 | MotoXm | 9 | | | | |
 | Invalid | 10 | | | | |
 
-`MountWithKeys` and `MountWithLin` suggest cradle variants with and without handlebar-key and LIN support. Frame reading is done by a `LinFrameReader` with a `CpuStatusFrame` that reports the baud rate; the frame layouts and the `LinHandshake` were **not decoded**.
+`MountWithKeys` and `MountWithLin` suggest cradle variants with and without handlebar-key and LIN support. The serial stream is read by a `LinFrameReader` (about 18 frame types, most with obfuscated names). Three are named and are status frames from the **mount's own microcontroller** rather than bike data: `AdcStatusFrame`, `CpuStatusFrame` (which reports the baud rate) and `GpioStatusFrame`. The frame layouts, the signal-to-field mapping that produces `BikeData`, and the `LinHandshake` were **not decoded**.
 
 ## Handlebar controller
 
