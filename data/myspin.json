@@ -1,0 +1,103 @@
+{
+  "packets": {
+    "1.0": {
+      "35": "ClientState",
+      "36": "ServerState",
+      "37": "PositionInformation"
+    },
+    "1.1": {
+      "14": "ServerInit",
+      "21": "SetPixelFormat",
+      "22": "PixelFormatAcknowledge",
+      "23": "OverrideCompression",
+      "24": "OverrideCompressionAcknowledge",
+      "25": "FramebufferUpdateRequest",
+      "26": "FramebufferUpdate",
+      "27": "SetFrameSize",
+      "28": "FrameSizeAcknowledge",
+      "31": "SoftkeyEvent",
+      "33": "TouchEvent",
+      "42": "BlockHealth",
+      "128": "Ping",
+      "129": "PingAcknowledge"
+    },
+    "1.2": {
+      "14": "ServerInit",
+      "21": "SetPixelFormat",
+      "22": "PixelFormatAcknowledge",
+      "23": "OverrideCompression",
+      "24": "OverrideCompressionAcknowledge",
+      "25": "FramebufferUpdateRequest",
+      "26": "FramebufferUpdate",
+      "27": "SetFrameSize",
+      "28": "FrameSizeAcknowledge",
+      "31": "SoftkeyEvent",
+      "33": "TouchEvent",
+      "42": "BlockHealth",
+      "67": "ClientCustomData",
+      "68": "ServerCustomData",
+      "69": "ClientSettings",
+      "70": "ServerAppInfo",
+      "128": "Ping",
+      "129": "PingAcknowledge"
+    },
+    "2.0": {
+      "21": "SetPixelFormat",
+      "22": "PixelFormatAcknowledge",
+      "23": "OverrideCompression",
+      "24": "OverrideCompressionAcknowledge",
+      "25": "FramebufferUpdateRequest",
+      "26": "FramebufferUpdate",
+      "27": "SetFrameSize",
+      "28": "FrameSizeAcknowledge",
+      "31": "SoftkeyEvent",
+      "33": "TouchEvent",
+      "67": "ClientCustomData",
+      "68": "ServerCustomData",
+      "69": "ClientSettings",
+      "70": "ServerAppInfo",
+      "71": "ClientRequestAppIcon",
+      "72": "ServerAppIcon",
+      "73": "ClientStartApp",
+      "74": "ServerAppStarted",
+      "128": "Ping",
+      "129": "PingAcknowledge",
+      "159": "StreamControl",
+      "160": "VideoData",
+      "161": "OEMData",
+      "162": "Request",
+      "163": "Response",
+      "164": "ScreenRequest",
+      "165": "ScreenResponse",
+      "167": "BinaryVehicleData"
+    }
+  },
+  "transports": {
+    "NET": {
+      "class": "NetworkConnector",
+      "connect timeout": 30000
+    },
+    "AOAP": {
+      "class": "AccessoryConnector",
+      "buffer size": 16384
+    }
+  },
+  "ivi_types": [
+    "UNKNOWN",
+    "NGI",
+    "NLI",
+    "PCV",
+    "MLA",
+    "BRP",
+    "CHERY",
+    "BSOT"
+  ],
+  "compression": {
+    "0": "None",
+    "1": "JPEG",
+    "2": "ZLIB",
+    "4": "Uncompressed",
+    "8": "H264",
+    "15": "All"
+  }
+}
