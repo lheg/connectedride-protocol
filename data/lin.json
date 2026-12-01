@@ -479,7 +479,24 @@
   "serial": {
     "paths": [
       "/dev/ttyHS2"
-    ]
+    ],
+    "handshakes": {
+      "ONE": {
+        "payload": "0a029500",
+        "baud_rate": "LowestSpeed",
+        "framed": "100a0295005f1003"
+      },
+      "TWO": {
+        "payload": "040664026400030000",
+        "baud_rate": "HighestSpeed",
+        "framed": "10040664026400030000291003"
+      }
+    },
+    "framing": {
+      "start": "10",
+      "end": "1003",
+      "checksum": "two's complement of the payload sum"
+    }
   },
   "bluetooth_discovery": {
     "sdp_uuids": [

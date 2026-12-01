@@ -65,3 +65,18 @@ def test_every_bike_data_field_is_fed_by_some_frame():
     written = {s for f in LIN["frames"] for s in f["sets"]}
     for needed in ("VehicleSpeedMetersPerSecond", "LeanAngle", "ShortVin", "Gear", "BluetoothPin", "Trip1Meters", "TotalMileageMeters"):
         assert needed in written
+
+
+def test_serial_framing_and_handshakes():
+    hs = LIN["serial"]["handshakes"]
+    assert set(hs) == {"ONE", "TWO"}
+    for h in hs.values():
+        payload = bytes.fromhex(h["payload"])
+        framed = bytes.fromhex(h["framed"])
+        assert framed[0] == 0x10 and framed[-2:] == b"\x10\x03"
+        assert (sum(payload) + framed[-3]) % 256 == 0          # checksum makes the payload sum to zero
+        assert framed[1:-3] == payload
+    assert hs["ONE"]["baud_rate"] == "LowestSpeed" and hs["TWO"]["baud_rate"] == "HighestSpeed"
+    page = (ROOT / "spec" / "06-lin-and-cradle.md").read_text()
+    for h in hs.values():
+        assert " ".join(f"{b:02x}" for b in bytes.fromhex(h["framed"])) in page

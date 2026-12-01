@@ -153,6 +153,33 @@ def frame_table(root: Path) -> list[dict]:
     return out
 
 
+def frame_serial(payload: bytes) -> bytes:
+    """Serial framing used by the mount link: DLE, payload, checksum, DLE, ETX.
+
+    The checksum is the two's complement of the sum of the payload bytes, so that payload plus checksum
+    sums to zero modulo 256.
+    """
+    checksum = (-sum(payload)) & 0xFF
+    return bytes([0x10]) + payload + bytes([checksum, 0x10, 0x03])
+
+
+def handshakes(root: Path) -> dict[str, dict]:
+    hits = list(root.glob("smali*/com/bmw/connride/lin/serial/LinHandshake.smali"))
+    if not hits:
+        return {}
+    text = hits[0].read_text(encoding="utf-8", errors="replace")
+    arrays = [
+        bytes(int(v, 16) & 0xFF for v in re.findall(r"(-?0x[0-9a-f]+)t", blk))
+        for blk in re.findall(r"\.array-data 1\n(.*?)\.end array-data", text, re.S)
+    ]
+    bauds = re.findall(r"BaudRate;->(\w+):", text.split("<clinit>")[1]) if "<clinit>" in text else []
+    names = re.findall(r'const-string [vp]\d+, "(ONE|TWO)"', text)
+    out = {}
+    for name, data, baud in zip(names, arrays, bauds, strict=False):
+        out[name] = {"payload": data.hex(), "baud_rate": baud, "framed": frame_serial(data).hex()}
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("apktool_dir", type=Path)
@@ -180,6 +207,8 @@ def main() -> int:
     result["serial"]["paths"] = sorted(paths)
     result["bike_data_json"] = bike_data_schema(a.apktool_dir)
     result["frames"] = frame_table(a.apktool_dir)
+    result["serial"]["handshakes"] = handshakes(a.apktool_dir)
+    result["serial"]["framing"] = {"start": "10", "end": "1003", "checksum": "two's complement of the payload sum"}
     if not any(result.values()):
         print("no LIN data found", file=sys.stderr)
         return 1
