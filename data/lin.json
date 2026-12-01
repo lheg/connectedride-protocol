@@ -537,5 +537,184 @@
       "kombiType",
       "handlebarType"
     ]
-  }
+  },
+  "frames": [
+    {
+      "decoder": "d",
+      "uart_id": 7,
+      "can_id": 41,
+      "sets": [
+        "VehicleSpeedMetersPerSecond",
+        "AverageSpeedMetersPerSecond",
+        "BatteryVoltage",
+        "WarningLightYellow",
+        "WarningLightRed",
+        "FuelLevelWarningLight",
+        "DisplayPopupInstrumentCluster"
+      ],
+      "constants": [
+        "3.6",
+        "0.125",
+        "0.1"
+      ]
+    },
+    {
+      "decoder": "e",
+      "uart_id": 8,
+      "can_id": 33,
+      "sets": [
+        "OutsideTemperatureDegreesCelcius",
+        "FuelLevelLiters"
+      ],
+      "constants": [
+        "0.5",
+        "40.0",
+        "0.05"
+      ]
+    },
+    {
+      "decoder": "f",
+      "uart_id": 5,
+      "can_id": 35,
+      "sets": [
+        "LeanAngle",
+        "LeanAngleMin",
+        "LeanAngleMax",
+        "TirePressureFrontBar",
+        "TirePressureRearBar",
+        "AbsStatus"
+      ],
+      "constants": [
+        "0.04394531",
+        "90.0",
+        "0.02"
+      ]
+    },
+    {
+      "decoder": "g",
+      "uart_id": 0,
+      "can_id": 44,
+      "sets": [
+        "ShortVin",
+        "AbsType"
+      ],
+      "constants": []
+    },
+    {
+      "decoder": "h",
+      "uart_id": 3,
+      "can_id": 255,
+      "sets": [],
+      "constants": [],
+      "special": true
+    },
+    {
+      "decoder": "i",
+      "uart_id": 9,
+      "can_id": 39,
+      "sets": [
+        "AverageConsumptionForRangeCalculationLitersPer100Km",
+        "AverageConsumption1LitersPer100Km",
+        "AverageConsumption2LitersPer100Km",
+        "CurrentConsumptionLitersPer100Km"
+      ],
+      "constants": [
+        "0.1"
+      ]
+    },
+    {
+      "decoder": "j",
+      "uart_id": 1,
+      "can_id": 32,
+      "sets": [
+        "RangeMeters",
+        "DisplayBrightnessPercent",
+        "VehicleSpeedRearWheelMetersPerSecond",
+        "LongitudinalAcceleration",
+        "LongitudinalAccelerationMin",
+        "LongitudinalAccelerationMax",
+        "IgnitionStatus",
+        "HandlebarType"
+      ],
+      "constants": [
+        "10.0",
+        "0.125",
+        "3.6"
+      ]
+    },
+    {
+      "decoder": "k",
+      "uart_id": 6,
+      "can_id": 34,
+      "sets": [
+        "EngineTemperatureDegreesCelcius",
+        "EngineSpeed",
+        "Gear",
+        "ThrottleGripAnglePercent",
+        "AscStatus",
+        "OilLevel"
+      ],
+      "constants": [
+        "0.75",
+        "0.5",
+        "18.0"
+      ]
+    },
+    {
+      "decoder": "l",
+      "uart_id": 4,
+      "can_id": 20,
+      "sets": [],
+      "constants": [],
+      "special": true
+    },
+    {
+      "decoder": "m",
+      "uart_id": 28,
+      "can_id": 28,
+      "sets": [],
+      "constants": [],
+      "special": true
+    },
+    {
+      "decoder": "n",
+      "uart_id": 10,
+      "can_id": 37,
+      "sets": [
+        "TotalMileageMeters",
+        "TripAutoMeters"
+      ],
+      "constants": []
+    },
+    {
+      "decoder": "o",
+      "uart_id": 13,
+      "can_id": 255,
+      "sets": [],
+      "constants": [],
+      "special": true
+    },
+    {
+      "decoder": "q",
+      "uart_id": 11,
+      "can_id": 42,
+      "sets": [
+        "ServiceDate",
+        "ServiceRangeMeters",
+        "BluetoothPin",
+        "KombiType"
+      ],
+      "constants": []
+    },
+    {
+      "decoder": "r",
+      "uart_id": 12,
+      "can_id": 38,
+      "sets": [
+        "Trip1Meters",
+        "Trip2Meters"
+      ],
+      "constants": []
+    }
+  ]
 }
