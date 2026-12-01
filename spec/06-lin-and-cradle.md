@@ -45,7 +45,7 @@ The service starts its serial connection when the device is charging or plugged 
 | MotoXm | 9 | | | | |
 | Invalid | 10 | | | | |
 
-`MountWithKeys` and `MountWithLin` suggest cradle variants with and without handlebar-key and LIN support. The serial stream is read by a `LinFrameReader` (about 18 frame types, most with obfuscated names). Three are named and are status frames from the **mount's own microcontroller** rather than bike data: `AdcStatusFrame`, `CpuStatusFrame` (which reports the baud rate) and `GpioStatusFrame`. The frame layouts are in the next section; the `LinHandshake` was **not decoded**.
+`MountWithKeys` and `MountWithLin` suggest cradle variants with and without handlebar-key and LIN support. The serial stream is read by a `LinFrameReader` (about 18 frame types, most with obfuscated names). Three are named and are status frames from the **mount's own microcontroller** rather than bike data: `AdcStatusFrame`, `CpuStatusFrame` (which reports the baud rate) and `GpioStatusFrame`. The framing and handshake are described next, and the frame layouts after that.
 
 ## Handlebar controller
 
@@ -62,6 +62,19 @@ Which screen the wheel drives is arbitrated with `MmcFocus`:
 and a request priority (`MmcFocusPriority`): `PRIORITY_CRN_DEFAULT` 0, `_INITIAL` 1, `_INCOMING_CALL` 2, `_DIALOG` 3, `_MENU` 4, `_MENU_VIA_FAVORITE_BTN` 5. The `CRN` in these names is the Connected Ride Navigator. A pop-up currently on the cluster is reported as `DisplayPopupInstrumentCluster` (`noPopup`, `ccmPopup`, `dialogPopup`, `eCallPopup`, `menuPopup`, `reversePopup`, `navigationPopup`, `menuOpenFavoritePopup`). This is the LIN-level counterpart of the `MmcFocus` message in the [Wi-Fi bootstrap](02-session-and-wifi.md).
 
 `PassKeyResult` (`NOT_ACCEPTED`, `ACCEPTED`, `RESERVED`, `SIGNAL_INVALID`) belongs to a pass-key exchange, and the data stream carries a `btPin` field, which suggests the cluster hands the Bluetooth pairing PIN over LIN (inferred, not traced).
+
+## Serial framing and handshake
+
+Messages on the UART are wrapped as `DLE payload checksum DLE ETX`, that is `0x10`, the payload, one checksum byte, `0x10`, `0x03`. The checksum is the two's complement of the sum of the payload bytes, so payload plus checksum add up to zero modulo 256. Whether `0x10` inside a payload is escaped was not traced.
+
+The link is brought up with one of two fixed handshakes, each with its own baud rate (`LinHandshake`):
+
+| Variant | Baud rate | Payload | Framed |
+|---|---|---|---|
+| `ONE` | 9600 (`LowestSpeed`) | `0a 02 95 00` | `10 0a 02 95 00 5f 10 03` |
+| `TWO` | 230400 (`HighestSpeed`) | `04 06 64 02 64 00 03 00 00` | `10 04 06 64 02 64 00 03 00 00 29 10 03` |
+
+The app logs "first handshake failed or timed out" and "handshake was successful"; which variant it tries first and what the payload bytes mean were not traced. The values above are the shipped constants, not observed traffic.
 
 ## Serial frame layouts
 

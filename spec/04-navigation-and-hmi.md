@@ -45,7 +45,7 @@ Back channel `NavigationView_App`: `playNextManeuverAnnouncement`, `replyManeuve
 `getHMIDescription` returns UTF-8 XML written by the app with an `XmlSerializer`. The part of its structure that was read from the builder code:
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" standalone="true"?>
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
 <app>
   <RHMIApp name="..." category="..."
            xmlns="http://www.bmw-motorrad.com/ConnectedRide"
