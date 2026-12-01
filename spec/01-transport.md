@@ -33,7 +33,7 @@ A request body then carries: request id (int), object identity (name and categor
 
 ## How the app finds and addresses the cluster **[app]**
 
-**Recognising a cluster.** The app inspects the phone's bonded devices. A device counts as an ICC (cluster or navigator) when its name contains `ICC` or `BMW Motorrad` and its SDP service-UUID list contains any of:
+**Recognising a cluster.** The app inspects the phone's bonded devices. The candidate devices are the bonded ones whose name **starts with** `ICC` or `BMW Motorrad`; a device is recognised as an ICC when its SDP service-UUID list contains any of the three UUIDs below. The app's log message for an accepted device says "Navigator ICC", and nothing at that point distinguishes a navigator from a cluster:
 
 | UUID | Note |
 |---|---|
