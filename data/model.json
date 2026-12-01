@@ -1,0 +1,4867 @@
+[
+  {
+    "kind": "class",
+    "name": "AlertPopupSubMenuItem",
+    "extends": "PopupSubMenuItem",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "Ampere",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "ArcDegree",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "Bar",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "CancelItem",
+    "extends": "SelectableTextItem",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "CancelSkipNavigation",
+    "extends": null,
+    "members": [
+      {
+        "name": "cancelSkipHeadline",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "cancelSkipText",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "acceptButtonText",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "cancelButtonText",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "icon",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "Celsius",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "CheckboxItem",
+    "extends": "SelectableTextItem",
+    "members": [
+      {
+        "name": "checked",
+        "type": "bool",
+        "desc": "Z",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "Count",
+    "extends": "MutableInteger",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "DestinationInformation",
+    "extends": null,
+    "members": [
+      {
+        "name": "destinationName",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "destination",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "DropDownSubMenuItem",
+    "extends": "SubMenuItem",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "InfoPopupSubMenuItem",
+    "extends": "PopupSubMenuItem",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "KWh100km",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "Km",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "Kmh",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "L100km",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "LogisticBikeData",
+    "extends": null,
+    "members": [
+      {
+        "name": "IccVersionSwp",
+        "type": "Version",
+        "desc": "LConnectedRide/Version;",
+        "optional": 1
+      },
+      {
+        "name": "IccVersionIce",
+        "type": "Version",
+        "desc": "LConnectedRide/Version;",
+        "optional": 2
+      },
+      {
+        "name": "TypeKey",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": 3
+      },
+      {
+        "name": "ColorCode",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": 4
+      },
+      {
+        "name": "TimeCriteria",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": 5
+      },
+      {
+        "name": "SACodes",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": 6
+      },
+      {
+        "name": "VIN17",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": 7
+      },
+      {
+        "name": "Cluster",
+        "type": "ClusterType",
+        "desc": "LConnectedRide/ClusterType;",
+        "optional": 8
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "ManeuverData",
+    "extends": null,
+    "members": [
+      {
+        "name": "totalNumberOfManeuvers",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      },
+      {
+        "name": "maneuverIndex",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      },
+      {
+        "name": "type",
+        "type": "ManeuverType",
+        "desc": "LConnectedRide/ManeuverType;",
+        "optional": null
+      },
+      {
+        "name": "nextRoadName",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "nextRoadLabel",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "exitNumber",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "exitText",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "nearDistance",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      },
+      {
+        "name": "positionStatus",
+        "type": "PositionStatus",
+        "desc": "LConnectedRide/PositionStatus;",
+        "optional": null
+      },
+      {
+        "name": "guidingStep",
+        "type": "GuidingStep",
+        "desc": "LConnectedRide/GuidingStep;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MenuItem",
+    "extends": null,
+    "members": [
+      {
+        "name": "menuItemId",
+        "type": "ByteSeq",
+        "desc": "[B",
+        "optional": null
+      },
+      {
+        "name": "separator",
+        "type": "bool",
+        "desc": "Z",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MenuStatus",
+    "extends": null,
+    "members": [
+      {
+        "name": "menuTitle",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "totalNumberOfMenuItems",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      },
+      {
+        "name": "thumbIndex",
+        "type": "ThumbIndexEntrySeq",
+        "desc": "[LConnectedRide/ThumbIndexEntry;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "Metre",
+    "extends": "MutableInteger",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "Minute",
+    "extends": "MutableInteger",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "MotorbikeData",
+    "extends": null,
+    "members": [
+      {
+        "name": "system",
+        "type": "MotorbikeDataSystem",
+        "desc": "LConnectedRide/MotorbikeDataSystem;",
+        "optional": 1
+      },
+      {
+        "name": "energy",
+        "type": "MotorbikeDataEnergy",
+        "desc": "LConnectedRide/MotorbikeDataEnergy;",
+        "optional": 2
+      },
+      {
+        "name": "riding",
+        "type": "MotorbikeDataRiding",
+        "desc": "LConnectedRide/MotorbikeDataRiding;",
+        "optional": 3
+      },
+      {
+        "name": "sensors",
+        "type": "MotorbikeDataSensors",
+        "desc": "LConnectedRide/MotorbikeDataSensors;",
+        "optional": 4
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MotorbikeDataEnergy",
+    "extends": null,
+    "members": [
+      {
+        "name": "energyLevel",
+        "type": "Percent",
+        "desc": "LConnectedRide/Percent;",
+        "optional": 1
+      },
+      {
+        "name": "chargingTimeEstimationElectric",
+        "type": "Minute",
+        "desc": "LConnectedRide/Minute;",
+        "optional": 2
+      },
+      {
+        "name": "actualConsumptionCombustion",
+        "type": "L100km",
+        "desc": "LConnectedRide/L100km;",
+        "optional": 3
+      },
+      {
+        "name": "averageConsumptionElectric",
+        "type": "KWh100km",
+        "desc": "LConnectedRide/KWh100km;",
+        "optional": 4
+      },
+      {
+        "name": "averageConsumptionCombustion",
+        "type": "L100km",
+        "desc": "LConnectedRide/L100km;",
+        "optional": 5
+      },
+      {
+        "name": "averageConsumptionForRangeCalculationCombustion",
+        "type": "L100km",
+        "desc": "LConnectedRide/L100km;",
+        "optional": 6
+      },
+      {
+        "name": "range",
+        "type": "Km",
+        "desc": "LConnectedRide/Km;",
+        "optional": 7
+      },
+      {
+        "name": "chargingMode",
+        "type": "MutableChargingMode",
+        "desc": "LConnectedRide/MutableChargingMode;",
+        "optional": 8
+      },
+      {
+        "name": "rangeElectric",
+        "type": "Km",
+        "desc": "LConnectedRide/Km;",
+        "optional": 9
+      },
+      {
+        "name": "energyDischarge",
+        "type": "Wh",
+        "desc": "LConnectedRide/Wh;",
+        "optional": 10
+      },
+      {
+        "name": "energyCharge",
+        "type": "Wh",
+        "desc": "LConnectedRide/Wh;",
+        "optional": 11
+      },
+      {
+        "name": "stateOfCharge",
+        "type": "Percent",
+        "desc": "LConnectedRide/Percent;",
+        "optional": 12
+      },
+      {
+        "name": "avgConsumptionTrip1",
+        "type": "KWh100km",
+        "desc": "LConnectedRide/KWh100km;",
+        "optional": 13
+      },
+      {
+        "name": "avgConsumptionTrip2",
+        "type": "KWh100km",
+        "desc": "LConnectedRide/KWh100km;",
+        "optional": 14
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MotorbikeDataRiding",
+    "extends": null,
+    "members": [
+      {
+        "name": "vehicleSpeed",
+        "type": "Kmh",
+        "desc": "LConnectedRide/Kmh;",
+        "optional": 1
+      },
+      {
+        "name": "trip1",
+        "type": "Km",
+        "desc": "LConnectedRide/Km;",
+        "optional": 2
+      },
+      {
+        "name": "trip2",
+        "type": "Km",
+        "desc": "LConnectedRide/Km;",
+        "optional": 3
+      },
+      {
+        "name": "totalMileage",
+        "type": "Km",
+        "desc": "LConnectedRide/Km;",
+        "optional": 4
+      },
+      {
+        "name": "throttleValue",
+        "type": "Percent",
+        "desc": "LConnectedRide/Percent;",
+        "optional": 5
+      },
+      {
+        "name": "gear",
+        "type": "MutableGear",
+        "desc": "LConnectedRide/MutableGear;",
+        "optional": 6
+      },
+      {
+        "name": "engineSpeed",
+        "type": "Rpm",
+        "desc": "LConnectedRide/Rpm;",
+        "optional": 7
+      },
+      {
+        "name": "absBraking",
+        "type": "MutableSystemState",
+        "desc": "LConnectedRide/MutableSystemState;",
+        "optional": 8
+      },
+      {
+        "name": "ascControl",
+        "type": "MutableSystemState",
+        "desc": "LConnectedRide/MutableSystemState;",
+        "optional": 9
+      },
+      {
+        "name": "damping",
+        "type": "Damping",
+        "desc": "LConnectedRide/Damping;",
+        "optional": 10
+      },
+      {
+        "name": "springPreload",
+        "type": "SpringPreload",
+        "desc": "LConnectedRide/SpringPreload;",
+        "optional": 11
+      },
+      {
+        "name": "dampingSelection",
+        "type": "MutableDampingSelection",
+        "desc": "LConnectedRide/MutableDampingSelection;",
+        "optional": 12
+      },
+      {
+        "name": "springPreloadConstant",
+        "type": "MutableSpringPreloadConstant",
+        "desc": "LConnectedRide/MutableSpringPreloadConstant;",
+        "optional": 13
+      },
+      {
+        "name": "seatHeatingStatusFront",
+        "type": "MutableSeatHeatingStatusFront",
+        "desc": "LConnectedRide/MutableSeatHeatingStatusFront;",
+        "optional": 14
+      },
+      {
+        "name": "seatHeatingStatusRear",
+        "type": "MutableSeatHeatingStatusRear",
+        "desc": "LConnectedRide/MutableSeatHeatingStatusRear;",
+        "optional": 15
+      },
+      {
+        "name": "gripHeatingStatus",
+        "type": "MutableGripHeatingStatus",
+        "desc": "LConnectedRide/MutableGripHeatingStatus;",
+        "optional": 16
+      },
+      {
+        "name": "emergencyCallStatus",
+        "type": "MutableEmergencyCallStatus",
+        "desc": "LConnectedRide/MutableEmergencyCallStatus;",
+        "optional": 17
+      },
+      {
+        "name": "timeSinceLapTrigger",
+        "type": "TimeSinceLapTrigger",
+        "desc": "LConnectedRide/TimeSinceLapTrigger;",
+        "optional": 18
+      },
+      {
+        "name": "mileageSinceLapTrigger",
+        "type": "Metre",
+        "desc": "LConnectedRide/Metre;",
+        "optional": 19
+      },
+      {
+        "name": "amountOfLapTrigger",
+        "type": "Count",
+        "desc": "LConnectedRide/Count;",
+        "optional": 20
+      },
+      {
+        "name": "drivingMode",
+        "type": "MutableDrivingMode",
+        "desc": "LConnectedRide/MutableDrivingMode;",
+        "optional": 21
+      },
+      {
+        "name": "launchControl",
+        "type": "MutableLaunchControl",
+        "desc": "LConnectedRide/MutableLaunchControl;",
+        "optional": 22
+      },
+      {
+        "name": "raceCalibrationKitActive",
+        "type": "MutableRaceCalibrationKitActive",
+        "desc": "LConnectedRide/MutableRaceCalibrationKitActive;",
+        "optional": 23
+      },
+      {
+        "name": "dtcSetting",
+        "type": "MutableDTCSetting",
+        "desc": "LConnectedRide/MutableDTCSetting;",
+        "optional": 24
+      },
+      {
+        "name": "ridingMode",
+        "type": "MutableRidingMode",
+        "desc": "LConnectedRide/MutableRidingMode;",
+        "optional": 25
+      },
+      {
+        "name": "audioSource",
+        "type": "MutableAudioSource",
+        "desc": "LConnectedRide/MutableAudioSource;",
+        "optional": 26
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MotorbikeDataSensors",
+    "extends": null,
+    "members": [
+      {
+        "name": "outsideTemperature",
+        "type": "Celsius",
+        "desc": "LConnectedRide/Celsius;",
+        "optional": 1
+      },
+      {
+        "name": "accelerationLongitudinal",
+        "type": "Mps2",
+        "desc": "LConnectedRide/Mps2;",
+        "optional": 2
+      },
+      {
+        "name": "accelerationLateral",
+        "type": "Mps2",
+        "desc": "LConnectedRide/Mps2;",
+        "optional": 3
+      },
+      {
+        "name": "bankingAngle",
+        "type": "ArcDegree",
+        "desc": "LConnectedRide/ArcDegree;",
+        "optional": 4
+      },
+      {
+        "name": "engineTemperature",
+        "type": "Celsius",
+        "desc": "LConnectedRide/Celsius;",
+        "optional": 5
+      },
+      {
+        "name": "breakPressureFront",
+        "type": "Bar",
+        "desc": "LConnectedRide/Bar;",
+        "optional": 6
+      },
+      {
+        "name": "breakPressureRear",
+        "type": "Bar",
+        "desc": "LConnectedRide/Bar;",
+        "optional": 7
+      },
+      {
+        "name": "tirePressureFront",
+        "type": "Bar",
+        "desc": "LConnectedRide/Bar;",
+        "optional": 8
+      },
+      {
+        "name": "tirePressureRear",
+        "type": "Bar",
+        "desc": "LConnectedRide/Bar;",
+        "optional": 9
+      },
+      {
+        "name": "accelerationVertical",
+        "type": "Mps2",
+        "desc": "LConnectedRide/Mps2;",
+        "optional": 10
+      },
+      {
+        "name": "liftOffDetectionFront",
+        "type": "MutableLiftOffDetectionFront",
+        "desc": "LConnectedRide/MutableLiftOffDetectionFront;",
+        "optional": 11
+      },
+      {
+        "name": "engineOilLevel",
+        "type": "MutableEngineOilLevel",
+        "desc": "LConnectedRide/MutableEngineOilLevel;",
+        "optional": 12
+      },
+      {
+        "name": "oilCoolantTemperature",
+        "type": "MutableOilCoolantTemperature",
+        "desc": "LConnectedRide/MutableOilCoolantTemperature;",
+        "optional": 13
+      },
+      {
+        "name": "tirePressureStatus",
+        "type": "MutableTirePressureStatus",
+        "desc": "LConnectedRide/MutableTirePressureStatus;",
+        "optional": 14
+      },
+      {
+        "name": "tirePressureAffectedTire",
+        "type": "MutableTirePressureAffectedTire",
+        "desc": "LConnectedRide/MutableTirePressureAffectedTire;",
+        "optional": 15
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MotorbikeDataSystem",
+    "extends": null,
+    "members": [
+      {
+        "name": "dateTime",
+        "type": "MutableDateTime",
+        "desc": "LConnectedRide/MutableDateTime;",
+        "optional": 1
+      },
+      {
+        "name": "nextServiceDueDate",
+        "type": "MutableDateTime",
+        "desc": "LConnectedRide/MutableDateTime;",
+        "optional": 2
+      },
+      {
+        "name": "distanceToNextService",
+        "type": "Km",
+        "desc": "LConnectedRide/Km;",
+        "optional": 3
+      },
+      {
+        "name": "networkRegistrationsStatus",
+        "type": "MutableLscNetworkRegistrationStatus",
+        "desc": "LConnectedRide/MutableLscNetworkRegistrationStatus;",
+        "optional": 4
+      },
+      {
+        "name": "mappingStatus",
+        "type": "MutableLscMappingStatus",
+        "desc": "LConnectedRide/MutableLscMappingStatus;",
+        "optional": 5
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "Mps2",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "Mutable",
+    "extends": null,
+    "members": [
+      {
+        "name": "updatePolicy",
+        "type": "UpdatePolicy",
+        "desc": "LConnectedRide/UpdatePolicy;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableAudioSource",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "AudioSource",
+        "desc": "LConnectedRide/AudioSource;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableChargingMode",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "ChargingMode",
+        "desc": "LConnectedRide/ChargingMode;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableDTCSetting",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "DTCSetting",
+        "desc": "LConnectedRide/DTCSetting;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableDampingSelection",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "DampingSelection",
+        "desc": "LConnectedRide/DampingSelection;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableDateTime",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "DateTime",
+        "desc": "LConnectedRide/DateTime;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableDrivingMode",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "DrivingMode",
+        "desc": "LConnectedRide/DrivingMode;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableEmergencyCallStatus",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "EmergencyCallStatus",
+        "desc": "LConnectedRide/EmergencyCallStatus;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableEngineOilLevel",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "EngineOilLevel",
+        "desc": "LConnectedRide/EngineOilLevel;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableFloat",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "float",
+        "desc": "F",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableGear",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "Gear",
+        "desc": "LConnectedRide/Gear;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableGripHeatingStatus",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "GripHeatingStatus",
+        "desc": "LConnectedRide/GripHeatingStatus;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableInteger",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "int",
+        "desc": "I",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableLaunchControl",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "LaunchControl",
+        "desc": "LConnectedRide/LaunchControl;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableLiftOffDetectionFront",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "LiftOffDetectionFront",
+        "desc": "LConnectedRide/LiftOffDetectionFront;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableLscMappingStatus",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "LscMappingStatus",
+        "desc": "LConnectedRide/LscMappingStatus;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableLscNetworkRegistrationStatus",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "LscNetworkRegistrationStatus",
+        "desc": "LConnectedRide/LscNetworkRegistrationStatus;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableOilCoolantTemperature",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "OilCoolantTemperature",
+        "desc": "LConnectedRide/OilCoolantTemperature;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableRaceCalibrationKitActive",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "RaceCalibrationKitActive",
+        "desc": "LConnectedRide/RaceCalibrationKitActive;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableRidingMode",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "RidingMode",
+        "desc": "LConnectedRide/RidingMode;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableSeatHeatingStatusFront",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "SeatHeatingStatusFront",
+        "desc": "LConnectedRide/SeatHeatingStatusFront;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableSeatHeatingStatusRear",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "SeatHeatingStatusRear",
+        "desc": "LConnectedRide/SeatHeatingStatusRear;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableSpringPreloadConstant",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "SpringPreloadConstant",
+        "desc": "LConnectedRide/SpringPreloadConstant;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableSystemState",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "SystemState",
+        "desc": "LConnectedRide/SystemState;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableTirePressureAffectedTire",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "TirePressureAffectedTire",
+        "desc": "LConnectedRide/TirePressureAffectedTire;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "MutableTirePressureStatus",
+    "extends": "Mutable",
+    "members": [
+      {
+        "name": "value",
+        "type": "TirePressureStatus",
+        "desc": "LConnectedRide/TirePressureStatus;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "NonSelectableTextItem",
+    "extends": "TextItem",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "Percent",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "PopupSubMenuItem",
+    "extends": "SubMenuItem",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "PositionStatus",
+    "extends": null,
+    "members": [
+      {
+        "name": "gpsPosition",
+        "type": "GpsPosition",
+        "desc": "LConnectedRide/GpsPosition;",
+        "optional": null
+      },
+      {
+        "name": "roadName",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "roadLabel",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "routePosition",
+        "type": "RoutePosition",
+        "desc": "LConnectedRide/RoutePosition;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "RadioButtonItem",
+    "extends": "SelectableTextItem",
+    "members": [
+      {
+        "name": "selected",
+        "type": "bool",
+        "desc": "Z",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "RoutePosition",
+    "extends": null,
+    "members": [
+      {
+        "name": "distanceToDestination",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      },
+      {
+        "name": "distanceToManeuver",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      },
+      {
+        "name": "timeToArrival",
+        "type": "Time",
+        "desc": "LConnectedRide/Time;",
+        "optional": null
+      },
+      {
+        "name": "icon",
+        "type": "int",
+        "desc": "I",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "Rpm",
+    "extends": "MutableInteger",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "SelectableTextItem",
+    "extends": "TextItem",
+    "members": [
+      {
+        "name": "enabled",
+        "type": "bool",
+        "desc": "Z",
+        "optional": null
+      },
+      {
+        "name": "actionIcon",
+        "type": "ActionIconType",
+        "desc": "LConnectedRide/ActionIconType;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "SubMenuItem",
+    "extends": "SelectableTextItem",
+    "members": [
+      {
+        "name": "refMenuId",
+        "type": "ByteSeq",
+        "desc": "[B",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "TextItem",
+    "extends": "MenuItem",
+    "members": [
+      {
+        "name": "text",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "subText",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": 1
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "ThumbIndexEntry",
+    "extends": null,
+    "members": [
+      {
+        "name": "menuItemsStartWith",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "firstMenuItemIndex",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      },
+      {
+        "name": "subIndex",
+        "type": "ThumbIndexEntrySeq",
+        "desc": "[LConnectedRide/ThumbIndexEntry;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "TimeSinceLapTrigger",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "UpdatePolicy",
+    "extends": null,
+    "members": [
+      {
+        "name": "onChange",
+        "type": "UpdateOnChange",
+        "desc": "LConnectedRide/UpdateOnChange;",
+        "optional": null
+      },
+      {
+        "name": "updateCycle",
+        "type": "Millisecond",
+        "desc": "LConnectedRide/Millisecond;",
+        "optional": 1
+      },
+      {
+        "name": "minUpdateCycle",
+        "type": "Millisecond",
+        "desc": "LConnectedRide/Millisecond;",
+        "optional": 2
+      }
+    ]
+  },
+  {
+    "kind": "class",
+    "name": "Volt",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "Watt",
+    "extends": "MutableInteger",
+    "members": []
+  },
+  {
+    "kind": "class",
+    "name": "Wh",
+    "extends": "MutableFloat",
+    "members": []
+  },
+  {
+    "kind": "enum",
+    "name": "Ack",
+    "values": [
+      [
+        "AckOK",
+        0
+      ],
+      [
+        "AckSessionIdError",
+        1
+      ],
+      [
+        "AckPhoneTypeError",
+        2
+      ],
+      [
+        "AckUnknownError",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "ActionIconType",
+    "values": [
+      [
+        "ActionIconType_Ok",
+        0
+      ],
+      [
+        "ActionIconType_Cancel",
+        1
+      ],
+      [
+        "ActionIconType_On",
+        2
+      ],
+      [
+        "ActionIconType_Off",
+        3
+      ],
+      [
+        "ActionIconType_StartRouteGuidance",
+        4
+      ],
+      [
+        "ActionIconType_PlayNextManeuverAnnouncement",
+        5
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "AudioSource",
+    "values": [
+      [
+        "AudioSource_Tuner",
+        0
+      ],
+      [
+        "AudioSource_USB",
+        1
+      ],
+      [
+        "AudioSource_Sirius",
+        2
+      ],
+      [
+        "AudioSource_Aux",
+        3
+      ],
+      [
+        "AudioSource_Reserved1",
+        4
+      ],
+      [
+        "AudioSource_Reserved2",
+        5
+      ],
+      [
+        "AudioSource_Reserved3",
+        6
+      ],
+      [
+        "AudioSource_Invalid",
+        7
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "ChargingMode",
+    "values": [
+      [
+        "ChargingMode_SwitchOff",
+        0
+      ],
+      [
+        "ChargingMode_Standby",
+        1
+      ],
+      [
+        "ChargingMode_DcHvCharging",
+        2
+      ],
+      [
+        "ChargingMode_Derating",
+        3
+      ],
+      [
+        "ChargingMode_ChargingInterrupted",
+        4
+      ],
+      [
+        "ChargingMode_Failure",
+        5
+      ],
+      [
+        "ChargingMode_Crash",
+        6
+      ],
+      [
+        "ChargingMode_OperatingModeChange",
+        7
+      ],
+      [
+        "ChargingMode_CharingInit",
+        8
+      ],
+      [
+        "ChargingMode_Reserved1",
+        9
+      ],
+      [
+        "ChargingMode_Reserved2",
+        10
+      ],
+      [
+        "ChargingMode_Reserved3",
+        11
+      ],
+      [
+        "ChargingMode_Reserved4",
+        12
+      ],
+      [
+        "ChargingMode_Reserved5",
+        13
+      ],
+      [
+        "ChargingMode_Reserved6",
+        14
+      ],
+      [
+        "ChargingMode_SignalInvalid",
+        15
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "ClusterType",
+    "values": [
+      [
+        "IccA",
+        0
+      ],
+      [
+        "IccB",
+        1
+      ],
+      [
+        "IccLow",
+        2
+      ],
+      [
+        "IccNext",
+        3
+      ],
+      [
+        "IccReserved1",
+        4
+      ],
+      [
+        "IccReserved2",
+        5
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "DTCSetting",
+    "values": [
+      [
+        "DTCSetting_MinusSeven",
+        0
+      ],
+      [
+        "DTCSetting_MinusSix",
+        1
+      ],
+      [
+        "DTCSetting_MinusFive",
+        2
+      ],
+      [
+        "DTCSetting_MinusFour",
+        3
+      ],
+      [
+        "DTCSetting_MinusThree",
+        4
+      ],
+      [
+        "DTCSetting_MinusTwo",
+        5
+      ],
+      [
+        "DTCSetting_MinusOne",
+        6
+      ],
+      [
+        "DTCSetting_Zero",
+        7
+      ],
+      [
+        "DTCSetting_PlusOne",
+        8
+      ],
+      [
+        "DTCSetting_PlusTwo",
+        9
+      ],
+      [
+        "DTCSetting_PlusThree",
+        10
+      ],
+      [
+        "DTCSetting_PlusFour",
+        11
+      ],
+      [
+        "DTCSetting_PlusFive",
+        12
+      ],
+      [
+        "DTCSetting_PlusSix",
+        13
+      ],
+      [
+        "DTCSetting_PlusSeven",
+        14
+      ],
+      [
+        "DTCSetting_Invalid",
+        15
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "Damping",
+    "values": [
+      [
+        "Damping_Soft",
+        0
+      ],
+      [
+        "Damping_Normal",
+        1
+      ],
+      [
+        "Damping_Hard",
+        2
+      ],
+      [
+        "Damping_Road",
+        3
+      ],
+      [
+        "Damping_Dynamic",
+        4
+      ],
+      [
+        "Damping_Cruise",
+        5
+      ],
+      [
+        "Damping_Enduro",
+        6
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "DampingSelection",
+    "values": [
+      [
+        "DampingSelection_LevelAdjusted",
+        0
+      ],
+      [
+        "DampingSelection_Level1",
+        1
+      ],
+      [
+        "DampingSelection_Level2",
+        2
+      ],
+      [
+        "DampingSelection_Level3",
+        3
+      ],
+      [
+        "DampingSelection_Level4",
+        4
+      ],
+      [
+        "DampingSelection_Level5",
+        5
+      ],
+      [
+        "DampingSelection_Reserved",
+        6
+      ],
+      [
+        "DampingSelection_Invalid",
+        7
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "DateTimeFormats",
+    "values": [
+      [
+        "DateTimeFormats_24h",
+        0
+      ],
+      [
+        "DateTimeFormats_12h",
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "Debug_RouteOptimization",
+    "values": [
+      [
+        "RouteOptimization_Fastest",
+        0
+      ],
+      [
+        "RouteOptimization_Shortest",
+        1
+      ],
+      [
+        "RouteOptimization_Curvy",
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "DrivingMode",
+    "values": [
+      [
+        "DrivingMode_NoDisplay",
+        0
+      ],
+      [
+        "DrivingMode_Rain",
+        1
+      ],
+      [
+        "DrivingMode_Road",
+        2
+      ],
+      [
+        "DrivingMode_Dynamic",
+        3
+      ],
+      [
+        "DrivingMode_DynamicPro",
+        4
+      ],
+      [
+        "DrivingMode_Enduro",
+        5
+      ],
+      [
+        "DrivingMode_EnduroPro",
+        6
+      ],
+      [
+        "DrivingMode_Race",
+        7
+      ],
+      [
+        "DrivingMode_RacePro1",
+        8
+      ],
+      [
+        "DrivingMode_RacePro2",
+        9
+      ],
+      [
+        "DrivingMode_RacePro3",
+        10
+      ],
+      [
+        "DrivingMode_Eco",
+        11
+      ],
+      [
+        "DrivingMode_Sail",
+        12
+      ],
+      [
+        "DrivingMode_Reserved1",
+        13
+      ],
+      [
+        "DrivingMode_Reserved2",
+        14
+      ],
+      [
+        "DrivingMode_Reserved3",
+        15
+      ],
+      [
+        "DrivingMode_Reserved4",
+        16
+      ],
+      [
+        "DrivingMode_Reserved5",
+        17
+      ],
+      [
+        "DrivingMode_Reserved6",
+        18
+      ],
+      [
+        "DrivingMode_Reserved7",
+        19
+      ],
+      [
+        "DrivingMode_Reserved8",
+        20
+      ],
+      [
+        "DrivingMode_Reserved9",
+        21
+      ],
+      [
+        "DrivingMode_Reserved10",
+        22
+      ],
+      [
+        "DrivingMode_Reserved11",
+        23
+      ],
+      [
+        "DrivingMode_Reserved12",
+        24
+      ],
+      [
+        "DrivingMode_Reserved13",
+        25
+      ],
+      [
+        "DrivingMode_Reserved14",
+        26
+      ],
+      [
+        "DrivingMode_Reserved15",
+        27
+      ],
+      [
+        "DrivingMode_Reserved16",
+        28
+      ],
+      [
+        "DrivingMode_Reserved17",
+        29
+      ],
+      [
+        "DrivingMode_Reserved18",
+        30
+      ],
+      [
+        "DrivingMode_Reserved19",
+        31
+      ],
+      [
+        "DrivingMode_Reserved20",
+        32
+      ],
+      [
+        "DrivingMode_Reserved21",
+        33
+      ],
+      [
+        "DrivingMode_Reserved22",
+        34
+      ],
+      [
+        "DrivingMode_Reserved23",
+        35
+      ],
+      [
+        "DrivingMode_Reserved24",
+        36
+      ],
+      [
+        "DrivingMode_Reserved25",
+        37
+      ],
+      [
+        "DrivingMode_Reserved26",
+        38
+      ],
+      [
+        "DrivingMode_Reserved27",
+        39
+      ],
+      [
+        "DrivingMode_Reserved28",
+        40
+      ],
+      [
+        "DrivingMode_Reserved29",
+        41
+      ],
+      [
+        "DrivingMode_Reserved30",
+        42
+      ],
+      [
+        "DrivingMode_Reserved31",
+        43
+      ],
+      [
+        "DrivingMode_Reserved32",
+        44
+      ],
+      [
+        "DrivingMode_Reserved33",
+        45
+      ],
+      [
+        "DrivingMode_Reserved34",
+        46
+      ],
+      [
+        "DrivingMode_Reserved35",
+        47
+      ],
+      [
+        "DrivingMode_Reserved36",
+        48
+      ],
+      [
+        "DrivingMode_Reserved37",
+        49
+      ],
+      [
+        "DrivingMode_Reserved38",
+        50
+      ],
+      [
+        "DrivingMode_Reserved39",
+        51
+      ],
+      [
+        "DrivingMode_Reserved40",
+        52
+      ],
+      [
+        "DrivingMode_Reserved41",
+        53
+      ],
+      [
+        "DrivingMode_Reserved42",
+        54
+      ],
+      [
+        "DrivingMode_Reserved43",
+        55
+      ],
+      [
+        "DrivingMode_Reserved44",
+        56
+      ],
+      [
+        "DrivingMode_Reserved45",
+        57
+      ],
+      [
+        "DrivingMode_Reserved46",
+        58
+      ],
+      [
+        "DrivingMode_Reserved47",
+        59
+      ],
+      [
+        "DrivingMode_Reserved48",
+        60
+      ],
+      [
+        "DrivingMode_Reserved49",
+        61
+      ],
+      [
+        "DrivingMode_Reserved50",
+        62
+      ],
+      [
+        "DrivingMode_Invalid",
+        63
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "EmergencyCallStatus",
+    "values": [
+      [
+        "EmergencyCallStatus_NotActivated",
+        0
+      ],
+      [
+        "EmergencyCallStatus_ActivationStarted",
+        1
+      ],
+      [
+        "EmergencyCallStatus_Activated",
+        2
+      ],
+      [
+        "EmergencyCallStatus_Cancelled",
+        3
+      ],
+      [
+        "EmergencyCallStatus_Blocked_SpeedFailure",
+        4
+      ],
+      [
+        "EmergencyCallStatus_Blocked_MobileFailure",
+        5
+      ],
+      [
+        "EmergencyCallStatus_Blocked_SystemFailure",
+        6
+      ],
+      [
+        "EmergencyCallStatus_Invalid",
+        7
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "EngineOilLevel",
+    "values": [
+      [
+        "EngineOilLevel_Reserved",
+        0
+      ],
+      [
+        "EngineOilLevel_Okay",
+        1
+      ],
+      [
+        "EngineOilLevel_Check",
+        2
+      ],
+      [
+        "EngineOilLevel_Invalid",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "Gear",
+    "values": [
+      [
+        "Gear_Unknown",
+        0
+      ],
+      [
+        "Gear_1",
+        1
+      ],
+      [
+        "Gear_2",
+        2
+      ],
+      [
+        "Gear_3",
+        3
+      ],
+      [
+        "Gear_4",
+        4
+      ],
+      [
+        "Gear_5",
+        5
+      ],
+      [
+        "Gear_6",
+        6
+      ],
+      [
+        "Gear_ReverseActive",
+        7
+      ],
+      [
+        "Gear_ReverseInactive",
+        8
+      ],
+      [
+        "Gear_Idling",
+        9
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "GpsFixType",
+    "values": [
+      [
+        "GpsFixType_NoFix",
+        0
+      ],
+      [
+        "GpsFixType_2D",
+        1
+      ],
+      [
+        "GpsFixType_3D",
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "GripHeatingStatus",
+    "values": [
+      [
+        "GripHeatingStatus_Off",
+        0
+      ],
+      [
+        "GripHeatingStatus_Step1",
+        1
+      ],
+      [
+        "GripHeatingStatus_Step2",
+        2
+      ],
+      [
+        "GripHeatingStatus_Step3",
+        3
+      ],
+      [
+        "GripHeatingStatus_Step4",
+        4
+      ],
+      [
+        "GripHeatingStatus_Step5",
+        5
+      ],
+      [
+        "GripHeatingStatus_Step6",
+        6
+      ],
+      [
+        "GripHeatingStatus_Invalid",
+        7
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "GuidingStep",
+    "values": [
+      [
+        "GS0_LifesignPhase",
+        10
+      ],
+      [
+        "GS1_DirectionPhase",
+        20
+      ],
+      [
+        "GS2_ComingRoadPhase",
+        30
+      ],
+      [
+        "GS3_1_ApproximationPhase",
+        40
+      ],
+      [
+        "GS3_2_TurningPhase",
+        50
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "LaneDirection",
+    "values": [
+      [
+        "LaneDirection_Undefined",
+        0
+      ],
+      [
+        "LaneDirection_Straight",
+        1
+      ],
+      [
+        "LaneDirection_SlightlyRight",
+        2
+      ],
+      [
+        "LaneDirection_Right",
+        3
+      ],
+      [
+        "LaneDirection_SharpRight",
+        4
+      ],
+      [
+        "LaneDirection_UTurnRight",
+        5
+      ],
+      [
+        "LaneDirection_SharpLeft",
+        6
+      ],
+      [
+        "LaneDirection_Left",
+        7
+      ],
+      [
+        "LaneDirection_SlightlyLeft",
+        8
+      ],
+      [
+        "LaneDirection_UTurnLeft",
+        9
+      ],
+      [
+        "LaneDirection_Unknown",
+        127
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "LaneStatus",
+    "values": [
+      [
+        "LaneStatus_OffRoute",
+        0
+      ],
+      [
+        "LaneStatus_OnRoute",
+        1
+      ],
+      [
+        "LaneStatus_Unknown",
+        127
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "Language",
+    "values": [
+      [
+        "Language_de_DE",
+        0
+      ],
+      [
+        "Language_en_UK",
+        1
+      ],
+      [
+        "Language_en_US",
+        2
+      ],
+      [
+        "Language_zh_CN",
+        3
+      ],
+      [
+        "Language_fr_FR",
+        4
+      ],
+      [
+        "Language_sp_SP",
+        5
+      ],
+      [
+        "Language_it_IT",
+        6
+      ],
+      [
+        "Language_bp_BP",
+        7
+      ],
+      [
+        "Language_ja_JA",
+        8
+      ],
+      [
+        "Language_ru_RU",
+        9
+      ],
+      [
+        "Language_nl_NL",
+        10
+      ],
+      [
+        "Language_uk_UA",
+        11
+      ],
+      [
+        "Language_sv_SE",
+        12
+      ],
+      [
+        "Language_th_TH",
+        13
+      ],
+      [
+        "Language_ko_KR",
+        14
+      ],
+      [
+        "Language_pl_PL",
+        15
+      ],
+      [
+        "Language_el_GR",
+        16
+      ],
+      [
+        "Language_tr_TR",
+        17
+      ],
+      [
+        "Language_pt_PT",
+        18
+      ],
+      [
+        "Language_fi_FI",
+        19
+      ],
+      [
+        "Language_bg_BG",
+        20
+      ],
+      [
+        "Language_ro_RO",
+        21
+      ],
+      [
+        "Language_sk_SK",
+        22
+      ],
+      [
+        "Language_sl_SI",
+        23
+      ],
+      [
+        "Language_cs_CZ",
+        24
+      ],
+      [
+        "Language_hu_HU",
+        25
+      ],
+      [
+        "Language_id_ID",
+        26
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "LaunchControl",
+    "values": [
+      [
+        "LaunchControlBlocked_NoStartAvailable",
+        0
+      ],
+      [
+        "LaunchControl1_StartAvailable",
+        1
+      ],
+      [
+        "LaunchControl2_StartsAvailable",
+        2
+      ],
+      [
+        "LaunchControl3_StartsAvailable",
+        3
+      ],
+      [
+        "LaunchControl4_StartsAvailable",
+        4
+      ],
+      [
+        "LaunchControl5_StartsAvailable",
+        5
+      ],
+      [
+        "LaunchControl6_StartsAvailable",
+        6
+      ],
+      [
+        "LaunchControl7_StartsAvailable",
+        7
+      ],
+      [
+        "LaunchControl8_StartsAvailable",
+        8
+      ],
+      [
+        "LaunchControl9_StartsAvailable",
+        9
+      ],
+      [
+        "LaunchControl10_StartsAvailable",
+        10
+      ],
+      [
+        "LaunchControl11_StartsAvailable",
+        11
+      ],
+      [
+        "LaunchControl12_StartsAvailable",
+        12
+      ],
+      [
+        "LaunchControl_Activated",
+        13
+      ],
+      [
+        "LaunchControl_NotActivated",
+        14
+      ],
+      [
+        "LaunchControl_SignalInvalid",
+        15
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "LiftOffDetectionFront",
+    "values": [
+      [
+        "LiftOffDetectionFront_Reserved",
+        0
+      ],
+      [
+        "LiftOffDetectionFront_NotDetected",
+        1
+      ],
+      [
+        "LiftOffDetectionFront_Detected",
+        2
+      ],
+      [
+        "LiftOffDetectionFront_Invalid",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "LscMappingStatus",
+    "values": [
+      [
+        "MappingStatus_LscEnabled",
+        0
+      ],
+      [
+        "MappingStatus_TransmissionTokenSuccessful",
+        1
+      ],
+      [
+        "MappingStatus_TransmissionTokenFailed",
+        2
+      ],
+      [
+        "MappingStatus_LscDisabled",
+        3
+      ],
+      [
+        "MappingStatus_SignalInvalid",
+        15
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "LscNetworkRegistrationStatus",
+    "values": [
+      [
+        "Network_NoNetwork",
+        0
+      ],
+      [
+        "Network_SuccessDirect",
+        1
+      ],
+      [
+        "Network_SuccessRetryFirst",
+        2
+      ],
+      [
+        "Network_SuccessRetrySecondOrMore",
+        3
+      ],
+      [
+        "Network_FailedPostError",
+        4
+      ],
+      [
+        "Network_FailedOther",
+        5
+      ],
+      [
+        "Network_SuccessAtDelayedTx",
+        6
+      ],
+      [
+        "Network_SignalInvalid",
+        15
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "ManeuverAnnouncementReply",
+    "values": [
+      [
+        "ManeuverAnnouncementReply_Invalid",
+        0
+      ],
+      [
+        "ManeuverAnnouncementReply_SourceReady",
+        1
+      ],
+      [
+        "ManeuverAnnouncementReply_SourceReset",
+        2
+      ],
+      [
+        "ManeuverAnnouncementReply_AudioMute",
+        3
+      ],
+      [
+        "ManeuverAnnouncementReply_PhoneCallActive",
+        4
+      ],
+      [
+        "ManeuverAnnouncementReply_Timeout",
+        5
+      ],
+      [
+        "ManeuverAnnouncementReply_Error",
+        6
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "ManeuverAnnouncementRequest",
+    "values": [
+      [
+        "ManeuverAnnouncementRequest_Invalid",
+        0
+      ],
+      [
+        "ManeuverAnnouncementRequest_Start",
+        1
+      ],
+      [
+        "ManeuverAnnouncementRequest_Stop",
+        2
+      ],
+      [
+        "ManeuverAnnouncementRequest_Reserved1",
+        3
+      ],
+      [
+        "ManeuverAnnouncementRequest_Reserved2",
+        4
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "ManeuverType",
+    "values": [
+      [
+        "ManeuverType_Undefined",
+        1001
+      ],
+      [
+        "ManeuverType_GoStraight",
+        1002
+      ],
+      [
+        "ManeuverType_UTurnRight",
+        1003
+      ],
+      [
+        "ManeuverType_UTurnLeft",
+        1004
+      ],
+      [
+        "ManeuverType_KeepRight",
+        1005
+      ],
+      [
+        "ManeuverType_LightRight",
+        1006
+      ],
+      [
+        "ManeuverType_QuiteRight",
+        1007
+      ],
+      [
+        "ManeuverType_HeavyRight",
+        1008
+      ],
+      [
+        "ManeuverType_KeepMiddle",
+        1009
+      ],
+      [
+        "ManeuverType_KeepLeft",
+        1010
+      ],
+      [
+        "ManeuverType_LightLeft",
+        1011
+      ],
+      [
+        "ManeuverType_QuiteLeft",
+        1012
+      ],
+      [
+        "ManeuverType_HeavyLeft",
+        1013
+      ],
+      [
+        "ManeuverType_EnterHighwayRightLane",
+        1014
+      ],
+      [
+        "ManeuverType_EnterHighwayLeftLane",
+        1015
+      ],
+      [
+        "ManeuverType_LeaveHighwayRightLane",
+        1016
+      ],
+      [
+        "ManeuverType_LeaveHighwayLeftLane",
+        1017
+      ],
+      [
+        "ManeuverType_HighwayKeepRight",
+        1018
+      ],
+      [
+        "ManeuverType_HighwayKeepLeft",
+        1019
+      ],
+      [
+        "ManeuverType_Start",
+        1020
+      ],
+      [
+        "ManeuverType_End",
+        1021
+      ],
+      [
+        "ManeuverType_Ferry",
+        1022
+      ],
+      [
+        "ManeuverType_Roundabout1",
+        2001
+      ],
+      [
+        "ManeuverType_Roundabout2",
+        2002
+      ],
+      [
+        "ManeuverType_Roundabout3",
+        2003
+      ],
+      [
+        "ManeuverType_Roundabout4",
+        2004
+      ],
+      [
+        "ManeuverType_Roundabout5",
+        2005
+      ],
+      [
+        "ManeuverType_Roundabout6",
+        2006
+      ],
+      [
+        "ManeuverType_Roundabout7",
+        2007
+      ],
+      [
+        "ManeuverType_Roundabout8",
+        2008
+      ],
+      [
+        "ManeuverType_Roundabout9",
+        2009
+      ],
+      [
+        "ManeuverType_Roundabout10",
+        2010
+      ],
+      [
+        "ManeuverType_Roundabout11",
+        2011
+      ],
+      [
+        "ManeuverType_Roundabout12",
+        2012
+      ],
+      [
+        "ManeuverType_Roundabout1LH",
+        2013
+      ],
+      [
+        "ManeuverType_Roundabout2LH",
+        2014
+      ],
+      [
+        "ManeuverType_Roundabout3LH",
+        2015
+      ],
+      [
+        "ManeuverType_Roundabout4LH",
+        2016
+      ],
+      [
+        "ManeuverType_Roundabout5LH",
+        2017
+      ],
+      [
+        "ManeuverType_Roundabout6LH",
+        2018
+      ],
+      [
+        "ManeuverType_Roundabout7LH",
+        2019
+      ],
+      [
+        "ManeuverType_Roundabout8LH",
+        2020
+      ],
+      [
+        "ManeuverType_Roundabout9LH",
+        2021
+      ],
+      [
+        "ManeuverType_Roundabout10LH",
+        2022
+      ],
+      [
+        "ManeuverType_Roundabout11LH",
+        2023
+      ],
+      [
+        "ManeuverType_Roundabout12LH",
+        2024
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees45",
+        3001
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees90",
+        3002
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees135",
+        3003
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees180",
+        3004
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees225",
+        3005
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees270",
+        3006
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees315",
+        3007
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees360",
+        3008
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees45LH",
+        3009
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees90LH",
+        3010
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees135LH",
+        3011
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees180LH",
+        3012
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees225LH",
+        3013
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees270LH",
+        3014
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees315LH",
+        3015
+      ],
+      [
+        "ManeuverType_RoundaboutDegrees360LH",
+        3016
+      ],
+      [
+        "ManeuverType_RoundaboutEndViaR",
+        3017
+      ],
+      [
+        "ManeuverType_RoundaboutEndViaL",
+        3018
+      ],
+      [
+        "ManeuverType_RoundaboutGeneric",
+        3019
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "MessageID",
+    "values": [
+      [
+        "Hello",
+        0
+      ],
+      [
+        "HelloAck",
+        1
+      ],
+      [
+        "CountryCode",
+        2
+      ],
+      [
+        "WlanCredentialsAP",
+        3
+      ],
+      [
+        "WlanCredentialsP2P",
+        4
+      ],
+      [
+        "ClusterWlanState",
+        5
+      ],
+      [
+        "PhoneWlanState",
+        6
+      ],
+      [
+        "ClusterWlanError",
+        7
+      ],
+      [
+        "PhoneWlanError",
+        8
+      ],
+      [
+        "PhoneMySpinState",
+        9
+      ],
+      [
+        "PhoneType",
+        10
+      ],
+      [
+        "MmcFocus",
+        11
+      ],
+      [
+        "BundleId",
+        12
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "MmcFocusRequest",
+    "values": [
+      [
+        "ClusterHasFocus",
+        0
+      ],
+      [
+        "AppHasFocus",
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "OilCoolantTemperature",
+    "values": [
+      [
+        "OilCoolantTemperature_Reserved",
+        0
+      ],
+      [
+        "OilCoolantTemperature_Okay",
+        1
+      ],
+      [
+        "OilCoolantTemperature_TooHigh",
+        2
+      ],
+      [
+        "OilCoolantTemperature_Invalid",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "RaceCalibrationKitActive",
+    "values": [
+      [
+        "RaceCalibrationKitActive_Reserved",
+        0
+      ],
+      [
+        "RaceCalibrationKitActive_NotActivated",
+        1
+      ],
+      [
+        "RaceCalibrationKitActive_Activated",
+        2
+      ],
+      [
+        "RaceCalibrationKitActive_Invalid",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "RidingMode",
+    "values": [
+      [
+        "RidingMode_DisplayOff",
+        0
+      ],
+      [
+        "RidingMode_Mode1",
+        1
+      ],
+      [
+        "RidingMode_Mode2",
+        2
+      ],
+      [
+        "RidingMode_Mode3",
+        3
+      ],
+      [
+        "RidingMode_Mode4",
+        4
+      ],
+      [
+        "RidingMode_Mode5",
+        5
+      ],
+      [
+        "RidingMode_Mode6",
+        6
+      ],
+      [
+        "RidingMode_Invalid",
+        7
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "RoutingState",
+    "values": [
+      [
+        "RoutingState_NoDestination",
+        0
+      ],
+      [
+        "RoutingState_RouteIsBeingComputed",
+        1
+      ],
+      [
+        "RoutingState_RouteIsBeingRecomputed",
+        2
+      ],
+      [
+        "RoutingState_NoRouteFound",
+        3
+      ],
+      [
+        "RoutingState_RouteGuidanceIsActive",
+        4
+      ],
+      [
+        "RoutingState_DestinationReached",
+        5
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "SeatHeatingStatusFront",
+    "values": [
+      [
+        "SeatHeatingStatusFront_Off",
+        0
+      ],
+      [
+        "SeatHeatingStatusFront_Step1",
+        1
+      ],
+      [
+        "SeatHeatingStatusFront_Step2",
+        2
+      ],
+      [
+        "SeatHeatingStatusFront_Step3",
+        3
+      ],
+      [
+        "SeatHeatingStatusFront_Step4",
+        4
+      ],
+      [
+        "SeatHeatingStatusFront_Step5",
+        5
+      ],
+      [
+        "SeatHeatingStatusFront_Step6",
+        6
+      ],
+      [
+        "SeatHeatingStatusFront_Invalid",
+        7
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "SeatHeatingStatusRear",
+    "values": [
+      [
+        "SeatHeatingStatusRear_Off",
+        0
+      ],
+      [
+        "SeatHeatingStatusRear_Step1",
+        1
+      ],
+      [
+        "SeatHeatingStatusRear_Step2",
+        2
+      ],
+      [
+        "SeatHeatingStatusRear_Invalid",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "SpringPreload",
+    "values": [
+      [
+        "SpringPreload_SingleDriver",
+        0
+      ],
+      [
+        "SpringPreload_SingleDriverWithLuggage",
+        1
+      ],
+      [
+        "SpringPreload_DriverAndPassenger",
+        2
+      ],
+      [
+        "SpringPreload_Automatic",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "SpringPreloadConstant",
+    "values": [
+      [
+        "SpringPreloadConstant_LevelAdjusted",
+        0
+      ],
+      [
+        "SpringPreloadConstant_Level1",
+        1
+      ],
+      [
+        "SpringPreloadConstant_Level2",
+        2
+      ],
+      [
+        "SpringPreloadConstant_Level3",
+        3
+      ],
+      [
+        "SpringPreloadConstant_Level4",
+        4
+      ],
+      [
+        "SpringPreloadConstant_Reserved1",
+        5
+      ],
+      [
+        "SpringPreloadConstant_Reserved2",
+        6
+      ],
+      [
+        "SpringPreloadConstant_Invalid",
+        7
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "SystemState",
+    "values": [
+      [
+        "SystemState_Fault",
+        0
+      ],
+      [
+        "SystemState_On",
+        1
+      ],
+      [
+        "SystemState_Off",
+        2
+      ],
+      [
+        "SystemState_Active",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "TirePressureAffectedTire",
+    "values": [
+      [
+        "TirePressureAffectedTire_None",
+        0
+      ],
+      [
+        "TirePressureAffectedTire_Front",
+        1
+      ],
+      [
+        "TirePressureAffectedTire_Rear",
+        2
+      ],
+      [
+        "TirePressureAffectedTire_FrontAndRear",
+        3
+      ],
+      [
+        "TirePressureAffectedTire_Reserved1",
+        4
+      ],
+      [
+        "TirePressureAffectedTire_Reserved2",
+        5
+      ],
+      [
+        "TirePressureAffectedTire_Reserved3",
+        6
+      ],
+      [
+        "TirePressureAffectedTire_Invalid",
+        7
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "TirePressureStatus",
+    "values": [
+      [
+        "TirePressure_NoWarning",
+        0
+      ],
+      [
+        "TirePressure_WarningStatus",
+        1
+      ],
+      [
+        "TirePressure_AlarmStatus1",
+        2
+      ],
+      [
+        "TirePressure_AlarmStatus2",
+        3
+      ],
+      [
+        "TirePressure_Reserved1",
+        4
+      ],
+      [
+        "TirePressure_Reserved2",
+        5
+      ],
+      [
+        "TirePressure_Reserved3",
+        6
+      ],
+      [
+        "TirePressure_Invalid",
+        7
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "TrafficWarningLevel",
+    "values": [
+      [
+        "TrafficWarningLevel_NoWarning",
+        0
+      ],
+      [
+        "TrafficWarningLevel_Low",
+        1
+      ],
+      [
+        "TrafficWarningLevel_Medium",
+        2
+      ],
+      [
+        "TrafficWarningLevel_High",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "Units",
+    "values": [
+      [
+        "Units_Metric",
+        0
+      ],
+      [
+        "Units_Imperial_UK",
+        1
+      ],
+      [
+        "Units_Imperial_US",
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "UpdateOnChange",
+    "values": [
+      [
+        "UpdateOnChange_Never",
+        0
+      ],
+      [
+        "UpdateOnChange_Always",
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "VehicleType",
+    "values": [
+      [
+        "VehicleType_Unknown",
+        0
+      ],
+      [
+        "VehicleType_1",
+        1
+      ],
+      [
+        "VehicleType_2",
+        2
+      ],
+      [
+        "VehicleType_3",
+        3
+      ],
+      [
+        "VehicleType_4",
+        4
+      ],
+      [
+        "VehicleType_5",
+        5
+      ],
+      [
+        "VehicleType_6",
+        6
+      ],
+      [
+        "VehicleType_7",
+        7
+      ],
+      [
+        "VehicleType_8",
+        8
+      ],
+      [
+        "VehicleType_9",
+        9
+      ],
+      [
+        "VehicleType_10",
+        10
+      ],
+      [
+        "VehicleType_11",
+        11
+      ],
+      [
+        "VehicleType_12",
+        12
+      ],
+      [
+        "VehicleType_13",
+        13
+      ],
+      [
+        "VehicleType_14",
+        14
+      ],
+      [
+        "VehicleType_15",
+        15
+      ],
+      [
+        "VehicleType_16",
+        16
+      ],
+      [
+        "VehicleType_17",
+        17
+      ],
+      [
+        "VehicleType_18",
+        18
+      ],
+      [
+        "VehicleType_19",
+        19
+      ],
+      [
+        "VehicleType_20",
+        20
+      ],
+      [
+        "VehicleType_21",
+        21
+      ],
+      [
+        "VehicleType_22",
+        22
+      ],
+      [
+        "VehicleType_23",
+        23
+      ],
+      [
+        "VehicleType_24",
+        24
+      ],
+      [
+        "VehicleType_25",
+        25
+      ],
+      [
+        "VehicleType_26",
+        26
+      ],
+      [
+        "VehicleType_27",
+        27
+      ],
+      [
+        "VehicleType_28",
+        28
+      ],
+      [
+        "VehicleType_29",
+        29
+      ],
+      [
+        "VehicleType_30",
+        30
+      ],
+      [
+        "VehicleType_31",
+        31
+      ],
+      [
+        "VehicleType_32",
+        32
+      ],
+      [
+        "VehicleType_33",
+        33
+      ],
+      [
+        "VehicleType_34",
+        34
+      ],
+      [
+        "VehicleType_35",
+        35
+      ],
+      [
+        "VehicleType_36",
+        36
+      ],
+      [
+        "VehicleType_37",
+        37
+      ],
+      [
+        "VehicleType_38",
+        38
+      ],
+      [
+        "VehicleType_39",
+        39
+      ],
+      [
+        "VehicleType_40",
+        40
+      ],
+      [
+        "VehicleType_41",
+        41
+      ],
+      [
+        "VehicleType_42",
+        42
+      ],
+      [
+        "VehicleType_43",
+        43
+      ],
+      [
+        "VehicleType_44",
+        44
+      ],
+      [
+        "VehicleType_45",
+        45
+      ],
+      [
+        "VehicleType_46",
+        46
+      ],
+      [
+        "VehicleType_47",
+        47
+      ],
+      [
+        "VehicleType_48",
+        48
+      ],
+      [
+        "VehicleType_49",
+        49
+      ],
+      [
+        "VehicleType_50",
+        50
+      ],
+      [
+        "VehicleType_51",
+        51
+      ],
+      [
+        "VehicleType_52",
+        52
+      ],
+      [
+        "VehicleType_53",
+        53
+      ],
+      [
+        "VehicleType_54",
+        54
+      ],
+      [
+        "VehicleType_55",
+        55
+      ],
+      [
+        "VehicleType_56",
+        56
+      ],
+      [
+        "VehicleType_57",
+        57
+      ],
+      [
+        "VehicleType_58",
+        58
+      ],
+      [
+        "VehicleType_59",
+        59
+      ],
+      [
+        "VehicleType_60",
+        60
+      ],
+      [
+        "VehicleType_61",
+        61
+      ],
+      [
+        "VehicleType_62",
+        62
+      ],
+      [
+        "VehicleType_63",
+        63
+      ],
+      [
+        "VehicleType_64",
+        64
+      ],
+      [
+        "VehicleType_65",
+        65
+      ],
+      [
+        "VehicleType_66",
+        66
+      ],
+      [
+        "VehicleType_67",
+        67
+      ],
+      [
+        "VehicleType_68",
+        68
+      ],
+      [
+        "VehicleType_69",
+        69
+      ],
+      [
+        "VehicleType_70",
+        70
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "cltWlanError",
+    "values": [
+      [
+        "cltNone",
+        0
+      ],
+      [
+        "cltWrongWlan",
+        1
+      ],
+      [
+        "cltNotPaired",
+        2
+      ],
+      [
+        "cltUnauthorised",
+        3
+      ],
+      [
+        "cltNotConnected",
+        4
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "cltWlanState",
+    "values": [
+      [
+        "Base",
+        0
+      ],
+      [
+        "BTDisconnected",
+        1
+      ],
+      [
+        "BTConnected",
+        2
+      ],
+      [
+        "BTConnected_WlanDisabled",
+        3
+      ],
+      [
+        "BTConnected_WlanDisabed_ConfigureWlan",
+        4
+      ],
+      [
+        "BTConnected_WlanEnabled",
+        5
+      ],
+      [
+        "BTConnected_WlanEnabled_Connected",
+        6
+      ],
+      [
+        "BTConnected_WlanEnabled_WrongWlan",
+        7
+      ],
+      [
+        "BTConnected_WlanEnabled_Unauthorised",
+        8
+      ],
+      [
+        "BTConnected_WlanEnabled_NotPaired",
+        9
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "phMySpinState",
+    "values": [
+      [
+        "PhoneUnlocked",
+        0
+      ],
+      [
+        "PhoneLocked",
+        1
+      ],
+      [
+        "ConnectionOK",
+        2
+      ],
+      [
+        "ConnectionNotOK",
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "phWlanError",
+    "values": [
+      [
+        "phNone",
+        0
+      ],
+      [
+        "phWrongWlan",
+        1
+      ],
+      [
+        "phNotPaired",
+        2
+      ],
+      [
+        "phUnauthorised",
+        3
+      ],
+      [
+        "phNotConnected",
+        4
+      ]
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "phWlanState",
+    "values": [
+      [
+        "Disabled",
+        0
+      ],
+      [
+        "Disabled_NoPermissions",
+        1
+      ],
+      [
+        "Enabled",
+        2
+      ],
+      [
+        "Enabled_NoPermissions",
+        3
+      ],
+      [
+        "Connected",
+        4
+      ],
+      [
+        "Connected_Unknown",
+        5
+      ]
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "AuthenticationFailedException",
+    "extends": "ExceptionBase",
+    "members": []
+  },
+  {
+    "kind": "exception",
+    "name": "DBusException",
+    "extends": "ExceptionBase",
+    "members": [
+      {
+        "name": "failedDBus",
+        "type": "MySpinICEmsg",
+        "desc": "LConnectedRide/MySpinICEmsg;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "DataException",
+    "extends": "ExceptionBase",
+    "members": [
+      {
+        "name": "failedData",
+        "type": "MotorbikeData",
+        "desc": "LConnectedRide/MotorbikeData;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "DataOutOfRangeException",
+    "extends": "DataException",
+    "members": []
+  },
+  {
+    "kind": "exception",
+    "name": "ExceptionBase",
+    "extends": null,
+    "members": [
+      {
+        "name": "reason",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "InvalidIndexException",
+    "extends": "ExceptionBase",
+    "members": [
+      {
+        "name": "invalidIndex",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "InvalidMenuException",
+    "extends": "ExceptionBase",
+    "members": [
+      {
+        "name": "invalidMenuId",
+        "type": "ByteSeq",
+        "desc": "[B",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "InvalidMsgIDException",
+    "extends": "ExceptionBase",
+    "members": [
+      {
+        "name": "failedMsgID",
+        "type": "MySpinICEmsg",
+        "desc": "LConnectedRide/MySpinICEmsg;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "InvalidSessionIDException",
+    "extends": "ExceptionBase",
+    "members": [
+      {
+        "name": "failedSessionID",
+        "type": "MySpinICEmsg",
+        "desc": "LConnectedRide/MySpinICEmsg;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "InvalidUpdatePolicyException",
+    "extends": "DataException",
+    "members": [
+      {
+        "name": "allowedPolicy",
+        "type": "MotorbikeData",
+        "desc": "LConnectedRide/MotorbikeData;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "NotAuthorisedDataException",
+    "extends": "DataException",
+    "members": []
+  },
+  {
+    "kind": "exception",
+    "name": "NotAuthorisedException",
+    "extends": "ExceptionBase",
+    "members": []
+  },
+  {
+    "kind": "exception",
+    "name": "RangeException",
+    "extends": "ExceptionBase",
+    "members": [
+      {
+        "name": "allowedRange",
+        "type": "Range",
+        "desc": "LConnectedRide/Range;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "exception",
+    "name": "RiderRejectedException",
+    "extends": "ExceptionBase",
+    "members": []
+  },
+  {
+    "kind": "exception",
+    "name": "SessionExistsException",
+    "extends": "ExceptionBase",
+    "members": []
+  },
+  {
+    "kind": "interface",
+    "name": "Debug_App",
+    "type_id": "::ConnectedRide::Debug_App",
+    "bases": [],
+    "ops": [
+      {
+        "name": "simulatePosition",
+        "params": [
+          {
+            "desc": "LIce/I0;",
+            "type": "optional(1) /*unknown*/ Object"
+          },
+          {
+            "desc": "F",
+            "type": "float"
+          },
+          {
+            "desc": "F",
+            "type": "float"
+          }
+        ],
+        "returns_desc": "Z",
+        "returns": "bool",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "startGuiding",
+        "params": [
+          {
+            "desc": "LConnectedRide/GpsPosition;",
+            "type": "GpsPosition"
+          },
+          {
+            "desc": "LConnectedRide/GpsPosition;",
+            "type": "GpsPosition"
+          },
+          {
+            "desc": "LConnectedRide/Debug_RouteOptimization;",
+            "type": "Debug_RouteOptimization"
+          }
+        ],
+        "returns_desc": "Z",
+        "returns": "bool",
+        "throws": [],
+        "idempotent": false
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "Debug_Vehicle",
+    "type_id": "::ConnectedRide::Debug_Vehicle",
+    "bases": [],
+    "ops": [
+      {
+        "name": "createDebugSession",
+        "params": [
+          {
+            "desc": "LConnectedRide/p0;",
+            "type": "Debug_App*"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "speechMessageTriggered",
+        "params": [
+          {
+            "desc": "LConnectedRide/GpsPosition;",
+            "type": "GpsPosition"
+          },
+          {
+            "desc": "Ljava/lang/String;",
+            "type": "string"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": false
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "MotorbikeDataService_App",
+    "type_id": "::ConnectedRide::MotorbikeDataService_App",
+    "bases": [],
+    "ops": [
+      {
+        "name": "notify",
+        "params": [
+          {
+            "desc": "LConnectedRide/MotorbikeData;",
+            "type": "MotorbikeData"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": false
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "MotorbikeDataService_Vehicle",
+    "type_id": "::ConnectedRide::MotorbikeDataService_Vehicle",
+    "bases": [],
+    "ops": [
+      {
+        "name": "get",
+        "params": [
+          {
+            "desc": "LConnectedRide/MotorbikeData;",
+            "type": "MotorbikeData"
+          }
+        ],
+        "returns_desc": "LConnectedRide/MotorbikeData;",
+        "returns": "MotorbikeData",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "getSubscriptionStatus",
+        "params": [],
+        "returns_desc": "LConnectedRide/MotorbikeData;",
+        "returns": "MotorbikeData",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "set",
+        "params": [
+          {
+            "desc": "LConnectedRide/MotorbikeData;",
+            "type": "MotorbikeData"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "setLscToken",
+        "params": [
+          {
+            "desc": "[B",
+            "type": "ByteSeq"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "subscribe",
+        "params": [
+          {
+            "desc": "LConnectedRide/MotorbikeData;",
+            "type": "MotorbikeData"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "unsubscribe",
+        "params": [
+          {
+            "desc": "LConnectedRide/MotorbikeData;",
+            "type": "MotorbikeData"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "MySpinICE_App",
+    "type_id": "::ConnectedRide::MySpinICE_App",
+    "bases": [],
+    "ops": [
+      {
+        "name": "getMySpinICEapp",
+        "params": [
+          {
+            "desc": "LConnectedRide/MySpinICEmsg;",
+            "type": "MySpinICEmsg"
+          }
+        ],
+        "returns_desc": "LConnectedRide/MySpinICEmsg;",
+        "returns": "MySpinICEmsg",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "setMySpinICEapp",
+        "params": [
+          {
+            "desc": "LConnectedRide/MySpinICEmsg;",
+            "type": "MySpinICEmsg"
+          }
+        ],
+        "returns_desc": "I",
+        "returns": "int",
+        "throws": [],
+        "idempotent": false
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "MySpinICE_Vehicle",
+    "type_id": "::ConnectedRide::MySpinICE_Vehicle",
+    "bases": [],
+    "ops": [
+      {
+        "name": "getMySpinICEveh",
+        "params": [
+          {
+            "desc": "LConnectedRide/MySpinICEmsg;",
+            "type": "MySpinICEmsg"
+          }
+        ],
+        "returns_desc": "LConnectedRide/MySpinICEmsg;",
+        "returns": "MySpinICEmsg",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "setMySpinICEveh",
+        "params": [
+          {
+            "desc": "LConnectedRide/MySpinICEmsg;",
+            "type": "MySpinICEmsg"
+          }
+        ],
+        "returns_desc": "I",
+        "returns": "int",
+        "throws": [],
+        "idempotent": false
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "NavigationView_App",
+    "type_id": "::ConnectedRide::NavigationView_App",
+    "bases": [
+      "RemoteHMI_App"
+    ],
+    "ops": [
+      {
+        "name": "playNextManeuverAnnouncement",
+        "params": [],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "replyManeuverAnnouncement",
+        "params": [
+          {
+            "desc": "LConnectedRide/ManeuverAnnouncementReply;",
+            "type": "ManeuverAnnouncementReply"
+          },
+          {
+            "desc": "LIce/i0;",
+            "type": "optional(1) int"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "routePopupActivated",
+        "params": [],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "stopRouteGuidance",
+        "params": [],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": false
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "NavigationView_Vehicle",
+    "type_id": "::ConnectedRide::NavigationView_Vehicle",
+    "bases": [
+      "RemoteHMI_Vehicle"
+    ],
+    "ops": [
+      {
+        "name": "requestManeuverAnnouncement",
+        "params": [
+          {
+            "desc": "LConnectedRide/ManeuverAnnouncementRequest;",
+            "type": "ManeuverAnnouncementRequest"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setCancelOrSkipContent",
+        "params": [
+          {
+            "desc": "LConnectedRide/CancelSkipNavigation;",
+            "type": "CancelSkipNavigation"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setDestinationInformation",
+        "params": [
+          {
+            "desc": "LConnectedRide/DestinationInformation;",
+            "type": "DestinationInformation"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setGuidingStep",
+        "params": [
+          {
+            "desc": "LConnectedRide/GuidingStep;",
+            "type": "GuidingStep"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setLaneAssistance",
+        "params": [
+          {
+            "desc": "[LConnectedRide/LaneInfo;",
+            "type": "LaneInfoSeq"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setManeuver",
+        "params": [
+          {
+            "desc": "LConnectedRide/ManeuverData;",
+            "type": "ManeuverData"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setPositionStatus",
+        "params": [
+          {
+            "desc": "LConnectedRide/PositionStatus;",
+            "type": "PositionStatus"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setRoutingState",
+        "params": [
+          {
+            "desc": "LConnectedRide/RoutingState;",
+            "type": "RoutingState"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setSpeedLimit",
+        "params": [
+          {
+            "desc": "LIce/i0;",
+            "type": "optional(1) int"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setTrafficStatus",
+        "params": [
+          {
+            "desc": "LConnectedRide/TrafficStatus;",
+            "type": "TrafficStatus"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "RemoteHMI_App",
+    "type_id": "::ConnectedRide::RemoteHMI_App",
+    "bases": [],
+    "ops": [
+      {
+        "name": "activateMenuItem",
+        "params": [
+          {
+            "desc": "[B",
+            "type": "ByteSeq"
+          },
+          {
+            "desc": "I",
+            "type": "int"
+          },
+          {
+            "desc": "LIce/I0;",
+            "type": "optional(?) /*unknown*/ Object"
+          }
+        ],
+        "returns_desc": "LIce/I0;",
+        "returns": "optional(?) /*unknown*/ Object",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "findMenuItem",
+        "params": [
+          {
+            "desc": "[B",
+            "type": "ByteSeq"
+          },
+          {
+            "desc": "[B",
+            "type": "ByteSeq"
+          }
+        ],
+        "returns_desc": "LIce/i0;",
+        "returns": "optional(?) int",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "getHMIDescription",
+        "params": [],
+        "returns_desc": "[B",
+        "returns": "ByteSeq",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "getMenuItems",
+        "params": [
+          {
+            "desc": "[B",
+            "type": "ByteSeq"
+          },
+          {
+            "desc": "LConnectedRide/Range;",
+            "type": "Range"
+          }
+        ],
+        "returns_desc": "[LConnectedRide/MenuItem;",
+        "returns": "MenuItemSeq",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "setLocale",
+        "params": [
+          {
+            "desc": "LConnectedRide/Locale;",
+            "type": "Locale"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "RemoteHMI_Vehicle",
+    "type_id": "::ConnectedRide::RemoteHMI_Vehicle",
+    "bases": [],
+    "ops": [
+      {
+        "name": "invalidateMenu",
+        "params": [
+          {
+            "desc": "[B",
+            "type": "ByteSeq"
+          },
+          {
+            "desc": "LConnectedRide/MenuStatus;",
+            "type": "MenuStatus"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "SessionFactory",
+    "type_id": "::ConnectedRide::SessionFactory",
+    "bases": [],
+    "ops": [
+      {
+        "name": "destroyDataSession",
+        "params": [
+          {
+            "desc": "LConnectedRide/n1;",
+            "type": "MotorbikeDataService_Vehicle*"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "destroyHMISession",
+        "params": [
+          {
+            "desc": "LConnectedRide/O2;",
+            "type": "RemoteHMI_Vehicle*"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "destroyMySpinICESession",
+        "params": [
+          {
+            "desc": "LConnectedRide/v2;",
+            "type": "MySpinICE_Vehicle*"
+          }
+        ],
+        "returns_desc": "V",
+        "returns": "void",
+        "throws": [],
+        "idempotent": true
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "SessionFactory_App",
+    "type_id": "::ConnectedRide::SessionFactory_App",
+    "bases": [
+      "SessionFactory"
+    ],
+    "ops": [
+      {
+        "name": "getCertificateRevocationList",
+        "params": [],
+        "returns_desc": "[B",
+        "returns": "ByteSeq",
+        "throws": [],
+        "idempotent": false
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "SessionFactory_Vehicle",
+    "type_id": "::ConnectedRide::SessionFactory_Vehicle",
+    "bases": [
+      "SessionFactory"
+    ],
+    "ops": [
+      {
+        "name": "createDataSession",
+        "params": [
+          {
+            "desc": "LConnectedRide/l1;",
+            "type": "MotorbikeDataService_App*"
+          },
+          {
+            "desc": "[B",
+            "type": "ByteSeq"
+          }
+        ],
+        "returns_desc": "LConnectedRide/n1;",
+        "returns": "MotorbikeDataService_Vehicle*",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "createHMISession",
+        "params": [
+          {
+            "desc": "LIce/Identity;",
+            "type": "Ice::Identity"
+          },
+          {
+            "desc": "Ljava/lang/String;",
+            "type": "string"
+          },
+          {
+            "desc": "[B",
+            "type": "ByteSeq"
+          },
+          {
+            "desc": "LConnectedRide/J0;",
+            "type": "optional(?) Locale"
+          }
+        ],
+        "returns_desc": "LConnectedRide/O2;",
+        "returns": "RemoteHMI_Vehicle*",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "createMySpinICESession",
+        "params": [
+          {
+            "desc": "LConnectedRide/t2;",
+            "type": "MySpinICE_App*"
+          },
+          {
+            "desc": "[B",
+            "type": "ByteSeq"
+          }
+        ],
+        "returns_desc": "LConnectedRide/v2;",
+        "returns": "MySpinICE_Vehicle*",
+        "throws": [],
+        "idempotent": false
+      },
+      {
+        "name": "getLogisticBikeData",
+        "params": [],
+        "returns_desc": "LConnectedRide/LogisticBikeData;",
+        "returns": "LogisticBikeData",
+        "throws": [],
+        "idempotent": true
+      },
+      {
+        "name": "getProperties",
+        "params": [],
+        "returns_desc": "LConnectedRide/SessionFactoryProperties;",
+        "returns": "SessionFactoryProperties",
+        "throws": [],
+        "idempotent": true
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "Date",
+    "members": [
+      {
+        "name": "year",
+        "type": "short",
+        "desc": "S",
+        "optional": null
+      },
+      {
+        "name": "month",
+        "type": "byte",
+        "desc": "B",
+        "optional": null
+      },
+      {
+        "name": "day",
+        "type": "byte",
+        "desc": "B",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "DateTime",
+    "members": [
+      {
+        "name": "date",
+        "type": "Date",
+        "desc": "LConnectedRide/Date;",
+        "optional": null
+      },
+      {
+        "name": "time",
+        "type": "Time",
+        "desc": "LConnectedRide/Time;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "GpsPosition",
+    "members": [
+      {
+        "name": "longitude",
+        "type": "float",
+        "desc": "F",
+        "optional": null
+      },
+      {
+        "name": "latitude",
+        "type": "float",
+        "desc": "F",
+        "optional": null
+      },
+      {
+        "name": "elevation",
+        "type": "float",
+        "desc": "F",
+        "optional": null
+      },
+      {
+        "name": "gpsFixType",
+        "type": "GpsFixType",
+        "desc": "LConnectedRide/GpsFixType;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "LaneInfo",
+    "members": [
+      {
+        "name": "status",
+        "type": "LaneStatus",
+        "desc": "LConnectedRide/LaneStatus;",
+        "optional": null
+      },
+      {
+        "name": "direction",
+        "type": "LaneDirection",
+        "desc": "LConnectedRide/LaneDirection;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "Locale",
+    "members": [
+      {
+        "name": "language",
+        "type": "Language",
+        "desc": "LConnectedRide/Language;",
+        "optional": null
+      },
+      {
+        "name": "units",
+        "type": "Units",
+        "desc": "LConnectedRide/Units;",
+        "optional": null
+      },
+      {
+        "name": "dateTimeFormats",
+        "type": "DateTimeFormats",
+        "desc": "LConnectedRide/DateTimeFormats;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "Millisecond",
+    "members": [
+      {
+        "name": "value",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "MySpinICEmsg",
+    "members": [
+      {
+        "name": "msgId",
+        "type": "MessageID",
+        "desc": "LConnectedRide/MessageID;",
+        "optional": null
+      },
+      {
+        "name": "sessionId",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "val0",
+        "type": "long",
+        "desc": "J",
+        "optional": null
+      },
+      {
+        "name": "val1",
+        "type": "long",
+        "desc": "J",
+        "optional": null
+      },
+      {
+        "name": "val2",
+        "type": "long",
+        "desc": "J",
+        "optional": null
+      },
+      {
+        "name": "val3",
+        "type": "long",
+        "desc": "J",
+        "optional": null
+      },
+      {
+        "name": "val4",
+        "type": "long",
+        "desc": "J",
+        "optional": null
+      },
+      {
+        "name": "str0",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "str1",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "str2",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "str3",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      },
+      {
+        "name": "str4",
+        "type": "string",
+        "desc": "Ljava/lang/String;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "Range",
+    "members": [
+      {
+        "name": "offset",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      },
+      {
+        "name": "length",
+        "type": "int",
+        "desc": "I",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "SessionFactoryProperties",
+    "members": [
+      {
+        "name": "vehicleIdentity",
+        "type": "VehicleIdentity",
+        "desc": "LConnectedRide/VehicleIdentity;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "Time",
+    "members": [
+      {
+        "name": "hour",
+        "type": "short",
+        "desc": "S",
+        "optional": null
+      },
+      {
+        "name": "minute",
+        "type": "byte",
+        "desc": "B",
+        "optional": null
+      },
+      {
+        "name": "second",
+        "type": "byte",
+        "desc": "B",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "TrafficStatus",
+    "members": [
+      {
+        "name": "trafficDelay",
+        "type": "Time",
+        "desc": "LConnectedRide/Time;",
+        "optional": null
+      },
+      {
+        "name": "trafficWarning",
+        "type": "TrafficWarningLevel",
+        "desc": "LConnectedRide/TrafficWarningLevel;",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "VehicleIdentity",
+    "members": [
+      {
+        "name": "vehicleType",
+        "type": "VehicleType",
+        "desc": "LConnectedRide/VehicleType;",
+        "optional": null
+      },
+      {
+        "name": "vehicleId",
+        "type": "ByteSeq",
+        "desc": "[B",
+        "optional": null
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "Version",
+    "members": [
+      {
+        "name": "MajorVersion",
+        "type": "byte",
+        "desc": "B",
+        "optional": null
+      },
+      {
+        "name": "MinorVersion",
+        "type": "byte",
+        "desc": "B",
+        "optional": null
+      },
+      {
+        "name": "PatchVersion",
+        "type": "byte",
+        "desc": "B",
+        "optional": null
+      }
+    ]
+  }
+]
