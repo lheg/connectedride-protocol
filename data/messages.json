@@ -1,0 +1,193 @@
+{
+  "$comment": "MySpinICE control messages. Evidence levels: app-code = read in the decompiled BMW Motorrad Connected app v5.9 (static); third-party = reported by an independent public implementation; inferred = deduced from names or structure. Nothing here has been verified against hardware by the authors.",
+  "interface": {
+    "cluster_implements": "MySpinICE_Vehicle",
+    "phone_implements": "MySpinICE_App",
+    "operations": {
+      "MySpinICE_Vehicle (cluster)": {
+        "getMySpinICEveh": "MySpinICEmsg getMySpinICEveh(MySpinICEmsg): request/reply",
+        "setMySpinICEveh": "int setMySpinICEveh(MySpinICEmsg): notification with a status code"
+      },
+      "MySpinICE_App (phone)": {
+        "getMySpinICEapp": "MySpinICEmsg getMySpinICEapp(MySpinICEmsg): request/reply",
+        "setMySpinICEapp": "int setMySpinICEapp(MySpinICEmsg): notification with a status code"
+      }
+    },
+    "envelope": [
+      "msgId",
+      "sessionId",
+      "val0",
+      "val1",
+      "val2",
+      "val3",
+      "val4",
+      "str0",
+      "str1",
+      "str2",
+      "str3",
+      "str4"
+    ]
+  },
+  "messages": [
+    {
+      "id": 0,
+      "name": "Hello",
+      "direction": "cluster -> phone",
+      "operation": "getMySpinICEapp on the phone",
+      "request": {
+        "val0": "cltWlanState: the cluster's current Wi-Fi state"
+      },
+      "reply": {
+        "msgId": "Hello (enum default)",
+        "str0": "session id chosen by the phone",
+        "str1": "phone type: \"Android\" or \"IPhone\""
+      },
+      "evidence": "app-code",
+      "notes": "A Hello is accepted only while no session exists; every other message must carry the stored session id."
+    },
+    {
+      "id": 1,
+      "name": "HelloAck",
+      "direction": "cluster -> phone",
+      "operation": "setMySpinICEapp on the phone",
+      "request": {
+        "sessionId": "must equal the phone's stored session id"
+      },
+      "evidence": "app-code (session check); meaning inferred",
+      "notes": "Validated against the stored session id like any other non-Hello message."
+    },
+    {
+      "id": 2,
+      "name": "CountryCode",
+      "direction": "phone -> cluster",
+      "operation": "setMySpinICEveh",
+      "request": {
+        "sessionId": "session id",
+        "str0": "country code string"
+      },
+      "evidence": "app-code",
+      "notes": "The app sends it, then waits for the cluster to report its Wi-Fi as enabled."
+    },
+    {
+      "id": 3,
+      "name": "WlanCredentialsAP",
+      "direction": "phone -> cluster",
+      "operation": "getMySpinICEveh",
+      "request": {
+        "sessionId": "session id"
+      },
+      "reply": {
+        "str0": "SSID",
+        "str4": "passphrase"
+      },
+      "evidence": "app-code (field names logged as SSID and Passphrase)",
+      "notes": "Cluster hosts an access point; the phone joins it."
+    },
+    {
+      "id": 4,
+      "name": "WlanCredentialsP2P",
+      "direction": "phone -> cluster",
+      "operation": "getMySpinICEveh",
+      "request": {
+        "sessionId": "session id"
+      },
+      "reply": {
+        "str0": "Wi-Fi Direct device name",
+        "str4": "WPS PIN"
+      },
+      "evidence": "app-code (field names logged as DeviceName and Pin); matches third-party",
+      "notes": "Cluster is the Wi-Fi Direct group owner."
+    },
+    {
+      "id": 5,
+      "name": "ClusterWlanState",
+      "direction": "cluster -> phone",
+      "operation": "setMySpinICEapp on the phone",
+      "request": {
+        "val0": "cltWlanState"
+      },
+      "evidence": "app-code",
+      "notes": "Updates the phone's view of the cluster's Wi-Fi state machine."
+    },
+    {
+      "id": 6,
+      "name": "PhoneWlanState",
+      "direction": "phone -> cluster",
+      "operation": "setMySpinICEveh",
+      "request": {
+        "sessionId": "session id",
+        "val0": "phWlanState"
+      },
+      "evidence": "app-code"
+    },
+    {
+      "id": 7,
+      "name": "ClusterWlanError",
+      "direction": "cluster -> phone",
+      "operation": "setMySpinICEapp on the phone",
+      "request": {
+        "val0": "cltWlanError"
+      },
+      "evidence": "app-code"
+    },
+    {
+      "id": 8,
+      "name": "PhoneWlanError",
+      "direction": "phone -> cluster",
+      "operation": "setMySpinICEveh",
+      "request": {
+        "sessionId": "session id",
+        "val0": "phWlanError"
+      },
+      "evidence": "app-code"
+    },
+    {
+      "id": 9,
+      "name": "PhoneMySpinState",
+      "direction": "phone -> cluster",
+      "operation": "unknown",
+      "request": {
+        "val0": "phMySpinState (PhoneUnlocked, PhoneLocked, ConnectionOK, ConnectionNotOK)"
+      },
+      "evidence": "inferred (enum exists; sender not located)"
+    },
+    {
+      "id": 10,
+      "name": "PhoneType",
+      "direction": "phone -> cluster",
+      "operation": "unknown",
+      "evidence": "inferred (enum exists; sender not located)",
+      "notes": "The phone type string is carried in Hello's reply (str1)."
+    },
+    {
+      "id": 11,
+      "name": "MmcFocus",
+      "direction": "phone -> cluster",
+      "operation": "setMySpinICEveh",
+      "request": {
+        "sessionId": "session id",
+        "val0": "MmcFocusRequest: 0 ClusterHasFocus, 1 AppHasFocus"
+      },
+      "evidence": "app-code",
+      "notes": "Tells the cluster whether the handlebar controller drives the cluster UI or the phone app."
+    },
+    {
+      "id": 12,
+      "name": "BundleId",
+      "direction": "unknown",
+      "operation": "unknown",
+      "evidence": "inferred (enum exists; sender not located)"
+    }
+  ],
+  "session_routing_in_phone": {
+    "getMySpinICEapp": {
+      "Hello": "reply with session id and phone type"
+    },
+    "setMySpinICEapp": {
+      "HelloAck": "session check",
+      "ClusterWlanState": "update cluster Wi-Fi state",
+      "ClusterWlanError": "handle cluster Wi-Fi error"
+    },
+    "other_message_ids": "ignored by the phone-side servant (return 0 / null)"
+  }
+}
