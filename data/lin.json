@@ -1,0 +1,541 @@
+{
+  "enums": {
+    "LinConnectionStatus": [
+      {
+        "name": "CONNECTING",
+        "ordinal": 0
+      },
+      {
+        "name": "CONNECTED_TO_MOUNT",
+        "ordinal": 1
+      },
+      {
+        "name": "CONNECTED_TO_BIKE",
+        "ordinal": 2
+      },
+      {
+        "name": "DISCONNECTED",
+        "ordinal": 3
+      }
+    ],
+    "MmcFocus": [
+      {
+        "name": "MMC_FOCUS_NO_REQUEST",
+        "ordinal": 0
+      },
+      {
+        "name": "MMC_FOCUS_NAVIGATOR",
+        "ordinal": 1
+      },
+      {
+        "name": "MMC_FOCUS_INSTRUMENT_CLUSTER",
+        "ordinal": 2
+      }
+    ],
+    "MmcFocusPriority": [
+      {
+        "name": "PRIORITY_CRN_DEFAULT",
+        "ordinal": 0
+      },
+      {
+        "name": "PRIORITY_CRN_INITIAL",
+        "ordinal": 1
+      },
+      {
+        "name": "PRIORITY_CRN_INCOMING_CALL",
+        "ordinal": 2
+      },
+      {
+        "name": "PRIORITY_CRN_DIALOG",
+        "ordinal": 3
+      },
+      {
+        "name": "PRIORITY_CRN_MENU",
+        "ordinal": 4
+      },
+      {
+        "name": "PRIORITY_CRN_MENU_VIA_FAVORITE_BTN",
+        "ordinal": 5
+      }
+    ],
+    "PassKeyResult": [
+      {
+        "name": "NOT_ACCEPTED",
+        "ordinal": 0
+      },
+      {
+        "name": "ACCEPTED",
+        "ordinal": 1
+      },
+      {
+        "name": "RESERVED",
+        "ordinal": 2
+      },
+      {
+        "name": "SIGNAL_INVALID",
+        "ordinal": 3
+      }
+    ],
+    "BikeDataResetType": [
+      {
+        "name": "NONE",
+        "ordinal": 0
+      },
+      {
+        "name": "TRIP1",
+        "ordinal": 1
+      },
+      {
+        "name": "TRIP2",
+        "ordinal": 2
+      },
+      {
+        "name": "LEAN_ANGLE_MIN_MAX",
+        "ordinal": 3
+      },
+      {
+        "name": "LONGITUDINAL_ACCELERATION_MIN_MAX",
+        "ordinal": 4
+      }
+    ],
+    "BaudRate": [
+      {
+        "name": "ExtremeLowSpeed",
+        "ordinal": 0,
+        "values": [
+          1,
+          2400
+        ]
+      },
+      {
+        "name": "LowestSpeed",
+        "ordinal": 1,
+        "values": [
+          2,
+          9600
+        ]
+      },
+      {
+        "name": "LowSpeed",
+        "ordinal": 2,
+        "values": [
+          3,
+          19200
+        ]
+      },
+      {
+        "name": "MediumSpeed",
+        "ordinal": 3,
+        "values": [
+          4,
+          57600
+        ]
+      },
+      {
+        "name": "HighSpeed",
+        "ordinal": 4,
+        "values": [
+          5,
+          115200
+        ]
+      },
+      {
+        "name": "HighestSpeed",
+        "ordinal": 5,
+        "values": [
+          6,
+          230400
+        ]
+      },
+      {
+        "name": "ExtremeHighSpeed",
+        "ordinal": 6,
+        "values": [
+          7,
+          460800
+        ]
+      },
+      {
+        "name": "MaxSpeed",
+        "ordinal": 7,
+        "values": [
+          8,
+          921600
+        ]
+      }
+    ],
+    "MountType": [
+      {
+        "name": "NotAvailable",
+        "ordinal": 0,
+        "values": [
+          0
+        ]
+      },
+      {
+        "name": "Mount",
+        "ordinal": 1,
+        "values": [
+          1
+        ]
+      },
+      {
+        "name": "MountWithLin",
+        "ordinal": 2,
+        "values": [
+          2
+        ]
+      },
+      {
+        "name": "MountWithKeys",
+        "ordinal": 3,
+        "values": [
+          3
+        ]
+      },
+      {
+        "name": "AutoMount",
+        "ordinal": 4,
+        "values": [
+          4
+        ]
+      },
+      {
+        "name": "MotoDevelopment",
+        "ordinal": 5,
+        "values": [
+          5
+        ]
+      },
+      {
+        "name": "AvtnAutoXm",
+        "ordinal": 6,
+        "values": [
+          6
+        ]
+      },
+      {
+        "name": "AvtnClaAudio",
+        "ordinal": 7,
+        "values": [
+          7
+        ]
+      },
+      {
+        "name": "AvtnBareWire",
+        "ordinal": 8,
+        "values": [
+          8
+        ]
+      },
+      {
+        "name": "MotoXm",
+        "ordinal": 9,
+        "values": [
+          9
+        ]
+      },
+      {
+        "name": "Invalid",
+        "ordinal": 10,
+        "values": [
+          10
+        ]
+      }
+    ],
+    "LinSource": [
+      {
+        "name": "BLE",
+        "ordinal": 0,
+        "values": [
+          9,
+          0
+        ]
+      },
+      {
+        "name": "SERIAL",
+        "ordinal": 1,
+        "values": [
+          15,
+          3
+        ]
+      }
+    ]
+  },
+  "bike_data_enums": {
+    "AbsStatus": [
+      {
+        "name": "deactivated",
+        "ordinal": 0
+      },
+      {
+        "name": "active",
+        "ordinal": 1
+      },
+      {
+        "name": "malfunction",
+        "ordinal": 2
+      },
+      {
+        "name": "notInitialized",
+        "ordinal": 3
+      },
+      {
+        "name": "readyToUse",
+        "ordinal": 4
+      },
+      {
+        "name": "fallbackMode",
+        "ordinal": 5
+      },
+      {
+        "name": "corneringBrakeMalfunction",
+        "ordinal": 6
+      }
+    ],
+    "AscStatus": [
+      {
+        "name": "deactivated",
+        "ordinal": 0
+      },
+      {
+        "name": "controlActive",
+        "ordinal": 1
+      },
+      {
+        "name": "malfunction",
+        "ordinal": 2
+      },
+      {
+        "name": "notInitialized",
+        "ordinal": 3
+      },
+      {
+        "name": "readyToUse",
+        "ordinal": 4
+      },
+      {
+        "name": "adaptionActive",
+        "ordinal": 5
+      }
+    ],
+    "DisplayPopupInstrumentCluster": [
+      {
+        "name": "noPopup",
+        "ordinal": 0
+      },
+      {
+        "name": "ccmPopup",
+        "ordinal": 1
+      },
+      {
+        "name": "dialogPopup",
+        "ordinal": 2
+      },
+      {
+        "name": "eCallPopup",
+        "ordinal": 3
+      },
+      {
+        "name": "menuPopup",
+        "ordinal": 4
+      },
+      {
+        "name": "reversePopup",
+        "ordinal": 5
+      },
+      {
+        "name": "navigationPopup",
+        "ordinal": 6
+      },
+      {
+        "name": "menuOpenFavoritePopup",
+        "ordinal": 7
+      }
+    ],
+    "FuelLevelWarningLight": [
+      {
+        "name": "off",
+        "ordinal": 0
+      },
+      {
+        "name": "on",
+        "ordinal": 1
+      }
+    ],
+    "Gear": [
+      {
+        "name": "reverse",
+        "ordinal": 0
+      },
+      {
+        "name": "reverseInactive",
+        "ordinal": 1
+      },
+      {
+        "name": "neutral",
+        "ordinal": 2
+      },
+      {
+        "name": "first",
+        "ordinal": 3
+      },
+      {
+        "name": "second",
+        "ordinal": 4
+      },
+      {
+        "name": "third",
+        "ordinal": 5
+      },
+      {
+        "name": "fourth",
+        "ordinal": 6
+      },
+      {
+        "name": "fifth",
+        "ordinal": 7
+      },
+      {
+        "name": "sixth",
+        "ordinal": 8
+      }
+    ],
+    "HandlebarType": [
+      {
+        "name": "Handlebar_MMC",
+        "ordinal": 0
+      },
+      {
+        "name": "Handlebar_5Way",
+        "ordinal": 1
+      }
+    ],
+    "IgnitionStatus": [
+      {
+        "name": "off",
+        "ordinal": 0
+      },
+      {
+        "name": "on",
+        "ordinal": 1
+      }
+    ],
+    "KombiType": [
+      {
+        "name": "bKombi2",
+        "ordinal": 0
+      },
+      {
+        "name": "unknown",
+        "ordinal": 1
+      }
+    ],
+    "OilLevel": [
+      {
+        "name": "ok",
+        "ordinal": 0
+      },
+      {
+        "name": "notOk",
+        "ordinal": 1
+      }
+    ],
+    "WarningLight": [
+      {
+        "name": "off",
+        "ordinal": 0
+      },
+      {
+        "name": "blinking",
+        "ordinal": 1
+      },
+      {
+        "name": "on",
+        "ordinal": 2
+      }
+    ]
+  },
+  "ble": {
+    "gen1": [
+      "0000cade-0000-1000-8000-00805f9b34fb",
+      "0000cdae-0000-1000-8000-00805f9b34fb",
+      "0000cd2e-0000-1000-8000-00805f9b34fb",
+      "0000cd0e-0000-1000-8000-00805f9b34fb",
+      "0000cd1e-0000-1000-8000-00805f9b34fb",
+      "0000cd3e-0000-1000-8000-00805f9b34fb",
+      "0000cdce-0000-1000-8000-00805f9b34fb"
+    ],
+    "gen2": [
+      "00002bde-0000-1000-8000-0242ac130003",
+      "00002dae-0000-1000-8000-0242ac130003",
+      "00002d2e-0000-1000-8000-0242ac130003",
+      "00002d0e-0000-1000-8000-0242ac130003",
+      "00002d1e-0000-1000-8000-0242ac130003",
+      "00002dce-0000-1000-8000-0242ac130003",
+      "00002d3e-0000-1000-8000-0242ac130003"
+    ]
+  },
+  "serial": {
+    "paths": [
+      "/dev/ttyHS2"
+    ]
+  },
+  "bluetooth_discovery": {
+    "sdp_uuids": [
+      "a96f9e76-ab2e-869c-40e3-1da0c086a07a",
+      "dc32bbe5-91c1-1339-4914-aeef0e0507c7",
+      "c707050e-efae-1449-3913-c191e5bb32dc",
+      "c707050e-efae-1449-3913-c191e5bb32dc"
+    ]
+  },
+  "bike_data_json": {
+    "BikeData": [
+      "ts",
+      "tsn",
+      "engSpeed",
+      "engTemp",
+      "vehicleSpeed",
+      "avgSpeed",
+      "vehicleSpeedRear",
+      "lean",
+      "leanMin",
+      "leanMax",
+      "outTemp",
+      "fuelLevel",
+      "tpFront",
+      "tpRear",
+      "avgConsRange",
+      "avgCons1",
+      "avgCons2",
+      "curCons",
+      "trip1",
+      "trip2",
+      "tripAuto",
+      "totalMileage",
+      "range",
+      "absType",
+      "vin7",
+      "serviceDate",
+      "serviceRange",
+      "dispBrightness",
+      "absStatus",
+      "ascStatus",
+      "gear",
+      "throttleGripAngle",
+      "battVolt",
+      "warnRed",
+      "warnYellow",
+      "fuelWarn",
+      "oilLevel",
+      "ignition",
+      "lonAcc",
+      "lonAccMin",
+      "lonAccMax",
+      "popupIcc",
+      "btPin",
+      "kombiType",
+      "handlebarType"
+    ]
+  }
+}
