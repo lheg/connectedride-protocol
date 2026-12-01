@@ -5,7 +5,7 @@
 | Item | Value | Evidence |
 |---|---|---|
 | Link | Bluetooth classic, RFCOMM (serial port profile) | third-party |
-| BMW service UUID | `c707050e-efae-1449-3913-c191e5bb32dc` | third-party; **not found as a literal string in the app (v5.9)**, so the app likely builds it differently |
+| BMW service UUID (Ice endpoint) | `c707050e-efae-1449-3913-c191e5bb32dc` | app, third-party |
 | Class of device presented by a client | `0x5a020c` (phone) | third-party: the cluster only lists devices of this class when pairing |
 | Other profiles a client must expose | A2DP and HFP | third-party |
 | Pairing | Initiated from the bike's menu: Settings, Connections, Mobile device | third-party |
@@ -31,6 +31,24 @@ A request body then carries: request id (int), object identity (name and categor
 
 [`src/connectedride/ice.py`](../src/connectedride/ice.py) builds and parses these frames and is covered by tests. The framing follows the public Ice specification; it has not been checked against a capture from a cluster.
 
-## Object identities
+## How the app finds and addresses the cluster **[app]**
 
-The identities under which the cluster publishes `SessionFactory_Vehicle`, and under which the phone publishes its `*_App` servants, are **not yet recovered**. They are needed to address the first call. See [status](status.md).
+**Recognising a cluster.** The app inspects the phone's bonded devices. A device counts as an ICC (cluster or navigator) when its name contains `ICC` or `BMW Motorrad` and its SDP service-UUID list contains any of:
+
+| UUID | Note |
+|---|---|
+| `c707050e-efae-1449-3913-c191e5bb32dc` | the Ice service UUID |
+| `dc32bbe5-91c1-1339-4914-aeef0e0507c7` | the same UUID with its bytes in reverse order |
+| `a96f9e76-ab2e-869c-40e3-1da0c086a07a` | a third identifier; purpose not established |
+
+**Ice transport.** Ice runs over ZeroC's **IceBT** plugin (`Ice.Plugin.IceBT=IceBT.PluginFactory`), so a standard Ice client with the Bluetooth plugin can connect. The app builds the endpoint as `bt -u c707050e-efae-1449-3913-c191e5bb32dc -a "<bluetooth address>"`. It also knows `tcp -h <host> -p <port>` and a compressed `tcp -z -h ...` form, used when the cluster is reached over Wi-Fi.
+
+**Object identity.** The cluster's session factory is addressed as the stringified proxy
+
+```text
+ConnectedRide/SessionFactory:bt -u c707050e-efae-1449-3913-c191e5bb32dc -a "<address>"
+```
+
+that is, **category `ConnectedRide`, name `SessionFactory`**. The phone creates an object adapter named `ConnectedRide` (properties `ConnectedRide.Endpoints` and `ConnectedRide.PublishedEndpoints`). Its servants use generated identities and are handed to the cluster as proxies in the `create...Session` calls, so no other fixed identity is needed. `createHMISession` is the exception: it takes the phone's HMI `Ice::Identity` explicitly.
+
+**Communicator settings** the app applies: `Ice.ACM.Close=4`, `Ice.ACM.Heartbeat=0`, `Ice.ACM.Timeout=15`, a server thread pool of size 1, and `Ice.Default.InvocationTimeout=5000` (milliseconds).

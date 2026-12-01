@@ -11,7 +11,7 @@ The cluster publishes `SessionFactory_Vehicle`; the phone publishes `SessionFact
 | `getProperties()` | `SessionFactoryProperties` | Factory properties (the struct has no members in this app version) |
 | `getLogisticBikeData()` | `LogisticBikeData` | VIN, SA codes, hardware and software versions, motorbike type, ... |
 | `createMySpinICESession(MySpinICE_App* app, ByteSeq p1)` | `MySpinICE_Vehicle*` | Start the mySPIN Wi-Fi bootstrap session |
-| `createHMISession(Ice::Identity, string, ByteSeq, optional Locale)` | `RemoteHMI_Vehicle*` | Start a menu / navigation session (one optional tag is unresolved, see status) |
+| `createHMISession(Ice::Identity, string, ByteSeq, out Locale)` | `RemoteHMI_Vehicle*` | Start a menu / navigation session; the phone's HMI identity is passed explicitly and the cluster returns its locale as an out parameter |
 | `createDataSession(MotorbikeDataService_App* app, ByteSeq policy)` | `MotorbikeDataService_Vehicle*` | Start a vehicle data session |
 | `destroyMySpinICESession`, `destroyHMISession`, `destroyDataSession` | | End a session |
 
@@ -60,7 +60,7 @@ Which steps were read in the app and which are inferred:
 | Focus request sent with `setMySpinICEveh` | app |
 | Exact ordering between CountryCode, the cluster's state reports and the credentials request | inferred |
 | Meaning of `HelloAck` beyond the session check | inferred |
-| Direction of `PhoneMySpinState`, `PhoneType`, `BundleId` | not located |
+| `PhoneMySpinState`, `PhoneType`, `BundleId` | defined but never used in app v5.9 |
 
 ## Wi-Fi state machines
 

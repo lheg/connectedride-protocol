@@ -10,13 +10,14 @@ The phone is the model, the cluster is the view.
 |---|---|---|
 | cluster to phone (`RemoteHMI_App`) | `getHMIDescription()` | Opaque byte blob describing the HMI (format not decoded) |
 | | `getMenuItems(menuId, Range)` | A page of items of one menu |
-| | `findMenuItem(...)` / `activateMenuItem(...)` | Look up or activate an item (reply layouts partly unresolved, see status) |
+| | `findMenuItem(menuId, itemId)` | Look up an item; returns an optional int (tag 1), absent if not found |
+| | `activateMenuItem(menuId, index, out dict)` | Activate an item; returns an optional class instance (tag 1) and, as an optional out parameter (tag 2), a dictionary from int to class instance |
 | | `setLocale(Locale)` | Language, units and date/time format |
 | phone to cluster (`RemoteHMI_Vehicle`) | `invalidateMenu(menuId, MenuStatus)` | Tell the cluster a menu changed (title, item count, thumb index) |
 
 Item types form a class hierarchy: `MenuItem` (id, separator), `TextItem` (text, optional subtext), `NonSelectableTextItem`, `SelectableTextItem` (enabled, optional action icon), `CheckboxItem`, `RadioButtonItem`, `CancelItem`, `SubMenuItem` (reference to another menu) and its popup variants `PopupSubMenuItem`, `AlertPopupSubMenuItem`, `InfoPopupSubMenuItem`, `DropDownSubMenuItem`. Menus are addressed by opaque byte ids and paged with `Range{offset, length}`; `ThumbIndexEntry` provides a nested alphabetical index.
 
-The HMI session is created with `SessionFactory_Vehicle.createHMISession(identity, string, ByteSeq, optional Locale)`.
+The HMI session is created with `SessionFactory_Vehicle.createHMISession(identity, string, ByteSeq, out Locale)`.
 
 ## NavigationView: guidance on the cluster
 
@@ -42,5 +43,5 @@ Back channel `NavigationView_App`: `playNextManeuverAnnouncement`, `replyManeuve
 ## What is not known
 
 - The contents of the `getHMIDescription` blob. The pi-carplay-motorrad project replays recorded replies because the cluster rejects synthetic menus; the app's code was not yet traced to the point where the structure is explained.
-- The reply layouts of `findMenuItem` and `activateMenuItem` (optional tags unresolved).
+- The concrete class of the instances returned by `activateMenuItem` (the Slice file declares them as `Object`; they are most likely `MenuItem` subclasses).
 - Which `ClusterType` values correspond to which physical clusters, and which of them accept an HMI session.

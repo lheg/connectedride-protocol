@@ -144,19 +144,19 @@
     {
       "id": 9,
       "name": "PhoneMySpinState",
-      "direction": "phone -> cluster",
-      "operation": "unknown",
+      "direction": "unused in app v5.9",
+      "operation": "none",
       "request": {
         "val0": "phMySpinState (PhoneUnlocked, PhoneLocked, ConnectionOK, ConnectionNotOK)"
       },
-      "evidence": "inferred (enum exists; sender not located)"
+      "evidence": "app-code: defined in the MessageID enum but referenced nowhere else in v5.9; purpose inferred from the name"
     },
     {
       "id": 10,
       "name": "PhoneType",
-      "direction": "phone -> cluster",
-      "operation": "unknown",
-      "evidence": "inferred (enum exists; sender not located)",
+      "direction": "unused in app v5.9",
+      "operation": "none",
+      "evidence": "app-code: defined in the MessageID enum but referenced nowhere else in v5.9; purpose inferred from the name",
       "notes": "The phone type string is carried in Hello's reply (str1)."
     },
     {
@@ -174,9 +174,9 @@
     {
       "id": 12,
       "name": "BundleId",
-      "direction": "unknown",
-      "operation": "unknown",
-      "evidence": "inferred (enum exists; sender not located)"
+      "direction": "unused in app v5.9",
+      "operation": "none",
+      "evidence": "app-code: defined in the MessageID enum but referenced nowhere else in v5.9; purpose inferred from the name"
     }
   ],
   "session_routing_in_phone": {
