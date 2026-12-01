@@ -22,7 +22,7 @@ ruff check .
 ```
 
 - Tag every new claim in the specification with how it is known: read in the app, reported by a third party, inferred, or observed on hardware (give the device).
-- `slice/`, `data/model.json`, `data/lin.json` and `spec/reference.md` are generated. Change the extractor or the generator, not the output, and run `python tools/gen_reference.py` before committing.
+- `slice/`, `data/model.json`, `data/lin.json`, `data/myspin.json` and `spec/reference.md` are generated. Change the extractor or the generator, not the output, and run `python tools/gen_reference.py` before committing.
 - Add or update tests for code changes. Data tables should be covered by a consistency test.
 
 ## Commit messages

@@ -49,6 +49,10 @@ These are encoded as an explicit table in [`tools/extract_slice.py`](tools/extra
 
 [`tools/extract_lin.py`](tools/extract_lin.py) reads the Kotlin enumerations, the UUID constants and the `kotlinx.serialization` descriptor of the bike-data class from the `com.bmw.connride.lin`, cradle and Bluetooth discovery packages into [`data/lin.json`](data/lin.json). Frame layouts, the serial handshake and BLE payloads were not decoded.
 
+## mySPIN vocabulary
+
+[`tools/extract_myspin.py`](tools/extract_myspin.py) reads the packet-type-to-label helper of each protocol generation (`PacketUtilV10x` to `V20x`), the head-unit type enumeration, the compression bit-mask names and two connector constants into [`data/myspin.json`](data/myspin.json). Packet payload layouts and the packet header were not decoded.
+
 ## Known limits
 
 - Parameter names do not survive compilation; they appear as `p0`, `p1`, ...

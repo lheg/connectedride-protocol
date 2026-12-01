@@ -17,7 +17,8 @@ Nothing in this repository has been verified against a cluster by its authors. "
 | Unresolved optional arguments of four operations | Resolved from the server-side skeletons in the app | static analysis |
 | LIN serial link, mount types, baud rates, bike-data schema, handlebar focus | Enumerations and structure read; frame layouts and handshake not decoded | static analysis |
 | Cradle BLE | GATT UUID families found; two roles inferred; payload formats unknown | static analysis |
-| mySPIN packet table | Reported by a third party; not compared with the app | 3p |
+| mySPIN packet vocabulary per generation (1.0 to 2.0), compression bit mask, head-unit types | Read in the app; where the app and pi-carplay-motorrad overlap, the ids agree | static analysis |
+| mySPIN 9 byte packet header | Reported by a third party; not corroborated by the app | 3p |
 | USB accessory transport | Present in the app; handshake strings unknown | static analysis |
 
 ## Open questions
@@ -28,7 +29,7 @@ Nothing in this repository has been verified against a cluster by its authors. "
 4. ~~Unresolved optional tags~~ Resolved from the skeletons (see [PROVENANCE](../PROVENANCE.md)). The concrete class returned by `activateMenuItem` is still declared as `Object`.
 5. **The `getHMIDescription` blob** and the menu protocol details.
 6. **`PhoneMySpinState`, `PhoneType`, `BundleId`** are defined but never sent or handled by app v5.9 (the enum is their only reference). Whether any cluster uses them is unknown.
-7. **mySPIN frame compression modes** and the USB accessory identity strings.
+7. **Which clusters negotiate which mySPIN generation and compression** (in particular whether any uses the 2.0 H264 streaming path), the packet header layout, the payload layouts, and the USB accessory identity strings.
 8. **Interaction with the Connected Ride Navigator.** The app contains the navigator's LIN and focus code (`PRIORITY_CRN_*`, serial `/dev/ttyHS2`), so its link to the bike is understood at the enumeration level ([06](06-lin-and-cradle.md)). Whether the navigator itself offers any of the cluster interfaces is not known.
 9. **LIN frames.** Frame ids, written fields and scale constants are extracted for all decoders; byte and bit layouts are transcribed for frames 0, 5, 7, 8 and the key and focus frames. Still open: the layouts of frames 1, 6, 9, 10, 11, 12 and 28, the handlebar variants, the serial `LinHandshake`, the meaning of the third SDP UUID, the BLE characteristic roles and payload formats.
 
