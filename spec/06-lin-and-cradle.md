@@ -45,7 +45,7 @@ The service starts its serial connection when the device is charging or plugged 
 | MotoXm | 9 | | | | |
 | Invalid | 10 | | | | |
 
-`MountWithKeys` and `MountWithLin` suggest cradle variants with and without handlebar-key and LIN support. The serial stream is read by a `LinFrameReader` (about 18 frame types, most with obfuscated names). Three are named and are status frames from the **mount's own microcontroller** rather than bike data: `AdcStatusFrame`, `CpuStatusFrame` (which reports the baud rate) and `GpioStatusFrame`. The frame layouts, the signal-to-field mapping that produces `BikeData`, and the `LinHandshake` were **not decoded**.
+`MountWithKeys` and `MountWithLin` suggest cradle variants with and without handlebar-key and LIN support. The serial stream is read by a `LinFrameReader` (about 18 frame types, most with obfuscated names). Three are named and are status frames from the **mount's own microcontroller** rather than bike data: `AdcStatusFrame`, `CpuStatusFrame` (which reports the baud rate) and `GpioStatusFrame`. The frame layouts are in the next section; the `LinHandshake` was **not decoded**.
 
 ## Handlebar controller
 
@@ -62,6 +62,63 @@ Which screen the wheel drives is arbitrated with `MmcFocus`:
 and a request priority (`MmcFocusPriority`): `PRIORITY_CRN_DEFAULT` 0, `_INITIAL` 1, `_INCOMING_CALL` 2, `_DIALOG` 3, `_MENU` 4, `_MENU_VIA_FAVORITE_BTN` 5. The `CRN` in these names is the Connected Ride Navigator. A pop-up currently on the cluster is reported as `DisplayPopupInstrumentCluster` (`noPopup`, `ccmPopup`, `dialogPopup`, `eCallPopup`, `menuPopup`, `reversePopup`, `navigationPopup`, `menuOpenFavoritePopup`). This is the LIN-level counterpart of the `MmcFocus` message in the [Wi-Fi bootstrap](02-session-and-wifi.md).
 
 `PassKeyResult` (`NOT_ACCEPTED`, `ACCEPTED`, `RESERVED`, `SIGNAL_INVALID`) belongs to a pass-key exchange, and the data stream carries a `btPin` field, which suggests the cluster hands the Bluetooth pairing PIN over LIN (inferred, not traced).
+
+## Serial frame layouts
+
+A frame is a short byte array addressed by a one-byte **frame id**. The reader has two id sets, selected by `FrameMessageIdType`: `UART` (the mount's serial protocol) and `CAN` (the same data when the source is a CAN-based mount). Every decoder updates the shared bike-data record from its frame; an all-ones value (`0xFF`, or `0xFFF` for 12-bit fields) means "signal not available" and clears the field.
+
+The tables below are generated mechanically by [`tools/extract_lin.py`](../tools/extract_lin.py) (ids, fields written, scale constants) and read by hand for the layouts marked. A **bit** `n` of a byte `b` is `(b >> n) & 1`.
+
+| UART id | CAN id | Fields written | Scale constants in the code |
+|---|---|---|---|
+| 0 | 44 | `vin7`, `absType` | none |
+| 1 | 32 | range, display brightness, rear wheel speed, longitudinal acceleration (and its min and max), ignition, handlebar type | 10, 0.125, 3.6 |
+| 5 | 35 | lean angle (and min and max), front and rear tyre pressure, ABS status | 0.04394531, 90, 0.02 |
+| 6 | 34 | engine temperature, engine speed, gear, throttle grip angle, ASC status, oil level | 0.75, 0.5, 18 |
+| 7 | 41 | vehicle speed, average speed, battery voltage, yellow and red warning lights, fuel warning light, instrument-cluster pop-up | 3.6, 0.125, 0.1 |
+| 8 | 33 | outside temperature, fuel level | 0.5, 40, 0.05 |
+| 9 | 39 | four fuel consumption values | 0.1 |
+| 10 | 37 | total mileage, automatic trip | none |
+| 11 | 42 | service date, service range, Bluetooth pin, cluster type | none |
+| 12 | 38 | trip 1, trip 2 | none |
+| 4 | 20 | **handlebar keys** (see below) | |
+| 13 | n/a | **focus and pass key** (see below) | |
+| 28 (`0x1C`) | 28 | 8 raw bytes, opaque | |
+| 3 | n/a | no decoder (id only; probably a keep-alive) | |
+
+Layouts read in full:
+
+| Frame | Field | Bytes and bits | Formula | Invalid |
+|---|---|---|---|---|
+| 7 | vehicle speed | 12 bits: `(b1 >> 4) \| (b2 << 4)` | `raw * 0.125 / 3.6` m/s (0.125 km/h per count) | `0xFFF` |
+| 7 | average speed | 12 bits: `b0 \| ((b1 & 0xF) << 8)` | same | `0xFFF` |
+| 7 | battery voltage | `b3` | `raw * 0.1` V | `0xFF` |
+| 7 | pop-up | `b5 & 0xF` | `DisplayPopupInstrumentCluster` index | |
+| 8 | outside temperature | `b0` | `raw * 0.5 - 40` degC | `0xFF` |
+| 8 | fuel level | 12 bits: `b1 \| ((b2 & 0xF) << 8)` | `raw * 0.05` litres | `0xFFF` |
+| 5 | lean angle | 12 bits: `b0 \| (b1 << 8)` (low 12) | `raw * 0.04394531 - 90` degrees | `0xFFF` |
+| 5 | tyre pressure front, rear | `b3`, `b4` | `raw * 0.02` bar | `0xFF` |
+| 5 | ABS status | `b2 & 7` | `AbsStatus` index | |
+| 0 | `vin7` | `b0..b6` as characters | text; absent if `b0` is `0xFF` or `0` | |
+| 0 | `absType` | `b7` | integer | `0xFF` |
+
+The other frames use the same primitives; their byte and bit positions were not transcribed.
+
+### Handlebar keys (UART id 4, CAN id 20)
+
+| Where | Meaning |
+|---|---|
+| `b0` | **Wheel counter**, free running, `0xFF` when there is no signal. The difference to the previous value (with wrap-around handling) is emitted as that many `KEYCODE_DPAD_UP` (19) or `KEYCODE_DPAD_DOWN` (20) key events; a stale counter is reset after one second |
+| `b3` bit 0, bit 1 | `KEYCODE_DPAD_LEFT` (21), `KEYCODE_DPAD_RIGHT` (22) |
+| `b1` bit 7, 4, 5, 6 | custom key codes `0x3E9`, `0x3EA`, `0x3EB`, `0x3EC` (1001 to 1004) |
+| `b2` bit 3, 2 | custom key codes `0x3ED`, `0x3EE` (1005, 1006) |
+| `b2` bit 5, 4 and one more bit | `KEYCODE_VOLUME_UP` (24), `KEYCODE_VOLUME_DOWN` (25) and `KEYCODE_MENU` (82), only for one of the two `HandlebarType` values |
+
+The set of keys depends on `HandlebarType` taken from the same bike-data record. If the type is unknown the reader logs "No signal found for handlebar". The branch details for the two handlebar types and the 2-bit states in `b3` bits 5:4 and 3:2 were not fully traced.
+
+### Focus and pass key (UART id 13)
+
+Ten **two-bit button states**: `b0` bits 1:0, 3:2, 5:4, 7:6; `b1` bits 1:0, 3:2, 5:4; `b2` bits 1:0, 3:2, 5:4. A field equal to 2 means active. Then `MmcFocus` from `b4` bits 7:6 (`0`, `1`, `2` in the enumeration's order; `3` is absent) and `PassKeyResult` from `b2` bits 7:6 (`3` means signal invalid, reported as absent). This is the wire form of the focus request described above.
 
 ## Bike data
 
