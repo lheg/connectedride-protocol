@@ -114,7 +114,6 @@ Layouts read in full:
 | 5 | ABS status | `b2 & 7` | `AbsStatus` index | |
 | 0 | `vin7` | `b0..b6` as characters | text; absent if `b0` is `0xFF` or `0` | |
 | 0 | `absType` | `b7` | integer | `0xFF` |
-
 | 9 | consumption: for range calculation, average 1, average 2, current | `b0`, `b1`, `b2`, `b3` | `raw * 0.1` L/100 km | `0xFF` |
 | 6 | engine temperature | `b3` | `raw * 0.75 - 25` degC | `0xFF` |
 | 6 | engine speed | 12 bits: `b0 \| ((b1 & 0xF) << 8)` | `raw * 5` rpm | `0xFFF` |
