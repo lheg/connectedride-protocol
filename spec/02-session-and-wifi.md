@@ -8,7 +8,7 @@ The cluster publishes `SessionFactory_Vehicle`; the phone publishes `SessionFact
 
 | Operation | Returns | Purpose |
 |---|---|---|
-| `getProperties()` | `SessionFactoryProperties` | Factory properties (the struct has no members in this app version) |
+| `getProperties()` | `SessionFactoryProperties` | The vehicle identity: `VehicleType` and a byte sequence (32 bytes on the cluster that was tested, see [07](07-observed-on-a-cluster.md)) |
 | `getLogisticBikeData()` | `LogisticBikeData` | VIN, SA codes, hardware and software versions, motorbike type, ... |
 | `createMySpinICESession(MySpinICE_App* app, ByteSeq p1)` | `MySpinICE_Vehicle*` | Start the mySPIN Wi-Fi bootstrap session |
 | `createHMISession(Ice::Identity, string, ByteSeq, out Locale)` | `RemoteHMI_Vehicle*` | Start a menu / navigation session; the phone's HMI identity is passed explicitly and the cluster returns its locale as an out parameter |

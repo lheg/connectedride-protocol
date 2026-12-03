@@ -29,7 +29,7 @@ Every Ice message starts with a 14 byte header:
 
 A request body then carries: request id (int), object identity (name and category strings), facet (string sequence), operation name, mode byte (0 normal, 1 nonmutating, 2 idempotent), context (string dictionary), and an encapsulation holding the marshalled parameters (int size, encoding major and minor, payload).
 
-[`src/connectedride/ice.py`](../src/connectedride/ice.py) builds and parses these frames and is covered by tests. The framing follows the public Ice specification; it has not been checked against a capture from a cluster.
+[`src/connectedride/ice.py`](../src/connectedride/ice.py) builds and parses these frames and is covered by tests. The framing follows the public Ice specification and was accepted by a real cluster (see [07](07-observed-on-a-cluster.md)).
 
 ## How the app finds and addresses the cluster **[app]**
 

@@ -11,7 +11,7 @@ Everything here is unofficial and derived from public artifacts. See [status](st
 | `*_Vehicle` interfaces | Implemented by the cluster; the phone holds a proxy and calls them. |
 | `*_App` interfaces | Implemented by the phone; the cluster holds a proxy and calls them. |
 
-The cluster generation is expressed in the protocol as `ClusterType` (`IccA`, `IccB`, `IccLow`, `IccNext`, plus two reserved values). Which TFT size maps to which value is **not known**.
+The cluster generation is expressed in the protocol as `ClusterType` (`IccA`, `IccB`, `IccLow`, `IccNext`, plus two reserved values). `IccB` was observed on a 6.5 inch cluster ([07](07-observed-on-a-cluster.md)); the other values are not mapped.
 
 ## Layers
 

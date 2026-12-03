@@ -17,7 +17,7 @@ Ice interfaces, message formats and state machines for the Bluetooth control cha
 </div>
 
 > [!IMPORTANT]
-> Unofficial and unaffiliated with BMW, Bosch or Apple. Nothing here has been exercised against a cluster by its authors yet; every claim is tagged with how it is known. Read [spec/status.md](spec/status.md) before building on it.
+> Unofficial and unaffiliated with BMW, Bosch or Apple. Most of this is read from software; observations on one real 6.5 inch cluster are in [spec/07](spec/07-observed-on-a-cluster.md). Every claim is tagged with how it is known. Read [spec/status.md](spec/status.md) before building on it.
 
 ## Why
 
@@ -28,9 +28,9 @@ The screens on newer BMW Motorrad bikes talk to the **BMW Motorrad Connected** a
 | | |
 |---|---|
 | **[`slice/ConnectedRide.ice`](slice/ConnectedRide.ice)** | The `ConnectedRide` Slice module: 13 interfaces, 49 enumerations, 70 classes, 13 structs, 15 exceptions |
-| **[`spec/`](spec/00-overview.md)** | Readable specification: layers, transport, session and Wi-Fi handshake, mySPIN, navigation and menu model, vehicle data, open questions |
+| **[`spec/`](spec/00-overview.md)** | Readable specification: layers, transport, session and Wi-Fi handshake, mySPIN, navigation and menu model, vehicle data, observations on a real cluster, open questions |
 | **[`data/`](data)** | Machine-readable model (`model.json`), the control message table (`messages.json`), the LIN / cradle tables (`lin.json`) and the mySPIN vocabulary (`myspin.json`) |
-| **[`src/connectedride/`](src/connectedride)** | Dependency-free Python: Ice wire codec, frame parser, the `MySpinICEmsg` envelope and message builders |
+| **[`src/connectedride/`](src/connectedride)** | Dependency-free Python: Ice wire codec, frame parser, a model-driven decoder for replies, the `MySpinICEmsg` envelope and message builders |
 | **[`tools/`](tools)** | Extractors that regenerate the Slice file and data from your own copy of the app, and the reference generator |
 | **[`tests/`](tests)** | Codec round-trips, consistency between code and data, extractor tests on synthetic input |
 
@@ -100,7 +100,7 @@ See [PROVENANCE.md](PROVENANCE.md) for the method and its limits.
 | LIN link, mount types, baud rates, bike-data schema, handlebar focus | Structure read in the app; frame layouts not decoded |
 | mySPIN packet vocabulary, compression, head-unit types | Read in the app; ids agree with the third-party table |
 | Class of device, mySPIN 9 byte header | Independent public projects ([see below](#related-work)); not corroborated by the app |
-| Behaviour on real clusters | **Not yet verified here**; help wanted |
+| Behaviour on real clusters | One 6.5 inch cluster observed ([spec/07](spec/07-observed-on-a-cluster.md)); other clusters **not yet verified**, help wanted |
 
 Which clusters implement which interfaces, the LIN frame layouts and the mySPIN wire layer are open questions, listed in [spec/status.md](spec/status.md).
 
@@ -108,9 +108,9 @@ Which clusters implement which interfaces, the LIN frame layouts and the mySPIN 
 
 ```text
 slice/           ConnectedRide.ice                generated Slice module
-spec/            00-overview ... 06-lin-and-cradle hand-written specification, reference.md generated
+spec/            00-overview ... 07-observed-on-a-cluster hand-written, reference.md generated
 data/            model.json, messages.json, lin.json, myspin.json
-src/connectedride/                                ice.py, myspin_ice.py
+src/connectedride/                                ice.py, ice_decode.py, myspin_ice.py
 tools/           extract_slice.py, extract_lin.py, extract_myspin.py, gen_reference.py
 tests/           pytest suite
 examples/        runnable examples
